@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Trials and Triumphs - STD 10 UNIT 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Anek+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1B5E20;--secondary:#C62828;--accent:#FFC107;--blue:#1565C0;--purple:#6A1B9A;--teal:#00695C;--shadow:0 8px 20px rgba(0,0,0,.15);--radius:20px}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;margin:0;padding:0}
+body{background:linear-gradient(180deg,#E8F5E9 0%,#FFF8E1 40%,#fff 70%);min-height:100vh;overflow-x:hidden;color:#263238;font-family:'Quicksand','Segoe UI',sans-serif}
+h1,h2,h3{font-family:'Baloo 2',cursive}
+.ml{font-family:'Anek Malayalam',sans-serif;font-weight:600}
+#app{position:relative;z-index:1;max-width:1050px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:15px}
+header{background:rgba(255,255,255,.97);padding:12px 20px;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px}
+.logo-area{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-area h1{font-size:1.2rem;color:var(--primary);font-weight:800}
+.logo-area .sub{font-size:.82rem;color:#0277BD}
+.logo-area span{font-size:.76rem;background:var(--accent);color:#333;padding:3px 10px;border-radius:12px;font-weight:bold}
+.stats-bar{display:flex;align-items:center;gap:15px;background:#FFF9C4;padding:8px 16px;border-radius:30px;border:2px solid #FBC02D;font-weight:bold;font-size:1.05rem}
+.stat-item{display:flex;align-items:center;gap:5px}
+.controls{display:flex;gap:8px}
+.icon-btn{background:#fff;border:2px solid #E0E0E0;width:40px;height:40px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:1.1rem;cursor:pointer;box-shadow:0 3px 6px rgba(0,0,0,.1)}
+.icon-btn:hover{transform:scale(1.1)}
+.progress-container{width:100%;background:rgba(255,255,255,.6);height:10px;border-radius:10px;overflow:hidden;margin-bottom:15px;box-shadow:inset 0 2px 4px rgba(0,0,0,.1)}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#2E7D32,#8BC34A);transition:width .4s ease}
+.screen{display:none;flex-direction:column;align-items:center;width:100%;flex:1;animation:fadeIn .3s ease-in-out}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.home-card{background:rgba(255,255,255,.95);border-radius:25px;padding:28px 18px;text-align:center;box-shadow:var(--shadow);width:100%;max-width:760px;margin:auto;border:4px solid #fff}
+.main-title{color:#1B5E20;font-size:1.75rem;margin-bottom:6px}
+.sub-title{color:#B71C1C;font-size:1.15rem;margin-bottom:8px;font-weight:700}
+.author-tag{background:#E1F5FE;color:#0277BD;display:inline-block;padding:4px 16px;border-radius:20px;font-size:.9rem;margin-bottom:18px;font-weight:bold}
+.quote-banner{background:#FFF3E0;border-left:5px solid #EF6C00;padding:10px 14px;border-radius:12px;font-size:.92rem;margin-bottom:16px;text-align:left;font-style:italic}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:100%}
+.btn-menu{padding:14px 16px;border:none;border-radius:18px;font-size:.98rem;font-weight:bold;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 0 rgba(0,0,0,.2);text-shadow:1px 1px 2px rgba(0,0,0,.3);transition:all .2s;font-family:'Baloo 2',cursive}
+.btn-menu:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.b1{background:linear-gradient(135deg,#2E7D32,#43A047)}.b2{background:linear-gradient(135deg,#E64A19,#F4511E)}
+.b3{background:linear-gradient(135deg,#1565C0,#1E88E5)}.b4{background:linear-gradient(135deg,#6A1B9A,#8E24AA)}
+.b5{background:linear-gradient(135deg,#00695C,#00897B)}.b6{background:linear-gradient(135deg,#EF6C00,#FB8C00)}
+.b7{background:linear-gradient(135deg,#5D4037,#6D4C41)}.b8{background:linear-gradient(135deg,#455A64,#546E7A)}
+.b9{background:linear-gradient(135deg,#283593,#3949AB)}.b10{background:linear-gradient(135deg,#AD1457,#D81B60)}
+.b11{background:linear-gradient(135deg,#6D4C41,#8D6E63)}.b12{background:linear-gradient(135deg,#00838F,#00ACC1)}
+.b13{background:linear-gradient(135deg,#558B2F,#7CB342)}.b14{background:linear-gradient(135deg,#F9A825,#FF8F00)}
+.b15{background:linear-gradient(135deg,#3949AB,#5C6BC0)}.b16{background:linear-gradient(135deg,#C62828,#EF5350)}
+.b17{background:linear-gradient(135deg,#7B1FA2,#AB47BC)}.b18{background:linear-gradient(135deg,#00695C,#26A69A)}
+.lesson-pick{background:#fff;border:3px solid #A5D6A7;border-radius:18px;padding:16px 20px;margin-bottom:12px;cursor:pointer;display:flex;align-items:center;gap:14px;box-shadow:0 4px 12px rgba(0,0,0,.08);transition:all .2s;width:100%;max-width:560px}
+.lesson-pick:hover{border-color:#2E7D32;background:#E8F5E9;transform:translateY(-3px)}
+.lesson-pick .lp-emoji{font-size:2.2rem}
+.lesson-pick .lp-title{font-size:1.12rem;font-weight:800;color:#1B5E20;font-family:'Baloo 2',cursive}
+.lesson-pick .lp-sub{font-size:.86rem;color:#546E7A}
+.section-header{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;background:#fff;padding:12px 18px;border-radius:15px;box-shadow:var(--shadow);flex-wrap:wrap;gap:10px}
+.section-title{font-size:1.08rem;color:var(--primary);font-weight:800;display:flex;align-items:center;gap:8px;font-family:'Baloo 2',cursive}
+.back-btn{background:linear-gradient(135deg,#546E7A,#455A64);color:#fff;border:none;padding:8px 20px;border-radius:20px;font-weight:bold;cursor:pointer}
+.content-box{background:rgba(255,255,255,.97);border-radius:22px;padding:22px;box-shadow:var(--shadow);width:100%;max-width:880px;margin:0 auto 20px;border:3px solid #fff}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;width:100%;padding-bottom:16px}
+.word-card{background:#fff;border-radius:20px;padding:14px;text-align:center;box-shadow:var(--shadow);border:3px solid #fff;transition:all .3s;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.word-card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.word-card.playing{animation:pulseCard .6s infinite alternate;border-color:var(--primary);background:#F1F8E9}
+@keyframes pulseCard{from{transform:scale(1)}to{transform:scale(1.05)}}
+.card-emoji{font-size:2.8rem;margin-bottom:6px}
+.word-eng{font-size:1.2rem;margin-bottom:4px;font-weight:800;color:#1B5E20;font-family:'Baloo 2',cursive}
+.word-meaning{font-size:.86rem;color:#555;margin-bottom:8px}
+.replay-btn{background:#E8EAF6;color:#3F51B5;border:none;padding:5px 12px;border-radius:15px;font-size:.82rem;font-weight:bold;cursor:pointer}
+.story-title-wrap{text-align:center;width:100%;margin-bottom:14px}
+.story-title{text-align:center;font-size:1.35rem;margin-bottom:12px;background:linear-gradient(90deg,#A5D6A7,#66BB6A);display:inline-block;padding:8px 24px;border-radius:30px;color:#1B5E20!important;font-family:'Baloo 2',cursive}
+.story-para{background:#E8F5E9;border-left:5px solid var(--primary);padding:12px 16px;border-radius:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.story-para p{font-size:1.05rem;line-height:1.8;flex:1;min-width:240px;text-align:left}
+.mini-play{background:var(--blue);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1rem;flex-shrink:0}
+.read-all-btn{background:linear-gradient(135deg,#2E7D32,#1B5E20);color:#fff;border:none;padding:12px 28px;border-radius:25px;font-size:1.02rem;font-weight:bold;cursor:pointer;margin-bottom:16px;box-shadow:0 4px 10px rgba(46,125,50,.4);font-family:'Baloo 2',cursive}
+.activity-block{background:#FFF8E1;border:2px solid #FFE082;border-radius:18px;padding:18px;margin-bottom:18px;width:100%;text-align:left}
+.activity-heading{color:#E65100;font-size:1.1rem;margin-bottom:12px;font-weight:800;font-family:'Baloo 2',cursive}
+.activity-sub{font-size:.94rem;color:#455A64;margin-bottom:10px;line-height:1.6}
+.activity-line{font-size:1.02rem;line-height:2;margin-bottom:8px}
+.fillbox{border:2px solid #90A4AE;border-radius:10px;padding:6px 10px;font-size:.98rem;font-family:'Quicksand',sans-serif;font-weight:700;color:#1B5E20;min-width:110px;text-align:center;background:#fff}
+select.fillbox{cursor:pointer}
+.check-btn{background:var(--primary);color:#fff;border:none;padding:8px 22px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px;font-family:'Baloo 2',cursive}
+.word-bank{background:#E1F5FE;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.95rem;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.word-bank span{background:#fff;padding:5px 12px;border-radius:14px;border:2px solid #4FC3F7}
+.result-msg{font-weight:bold;margin-top:8px;font-size:1.02rem}
+.model-answer-box{background:#F3E5F5;border:2px solid #CE93D8;border-radius:14px;padding:14px 16px;margin-top:10px;font-size:1rem;line-height:1.8;display:none;text-align:left}
+.reveal-model-btn{background:var(--purple);color:#fff;border:none;padding:8px 18px;border-radius:18px;font-size:.88rem;cursor:pointer;margin-top:6px;font-family:'Baloo 2',cursive;font-weight:bold}
+.write-box{width:100%;min-height:90px;border:2px dashed #90A4AE;border-radius:12px;padding:10px 14px;font-size:1rem;font-family:'Quicksand',sans-serif;margin-bottom:10px;resize:vertical}
+.game-box{background:rgba(255,255,255,.95);border-radius:25px;padding:22px;box-shadow:var(--shadow);width:100%;max-width:750px;margin:0 auto;display:flex;flex-direction:column;align-items:center;border:4px solid #fff}
+.game-instruction{font-size:1.02rem;color:#37474F;margin-bottom:16px;text-align:center;background:#E0F2F1;padding:8px 18px;border-radius:20px;font-weight:bold;font-family:'Baloo 2',cursive}
+.g1-image-box{width:150px;height:150px;background:#F5F5F5;border-radius:20px;display:flex;justify-content:center;align-items:center;margin-bottom:18px;border:3px solid #E0E0E0;padding:10px;font-size:4.4rem}
+.options-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;max-width:500px}
+.img-opt{font-size:2.4rem!important;min-height:90px}
+.meaning-box{font-size:1.22rem;font-weight:800;color:#1B5E20;background:#E8F5E9;padding:14px 24px;border-radius:20px;margin-bottom:18px;border:2px dashed #2E7D32;text-align:center}
+.listen-btn-big{background:linear-gradient(135deg,#3949AB,#283593);color:#fff;border:none;width:90px;height:90px;border-radius:50%;font-size:2.4rem;cursor:pointer;margin-bottom:18px;box-shadow:0 6px 0 #1A237E}
+.listen-btn-big:active{transform:translateY(4px);box-shadow:0 2px 0 #1A237E}
+.option-btn{background:#fff;border:3px solid #81D4FA;padding:12px;border-radius:16px;font-size:1.12rem;font-weight:bold;color:#01579B!important;cursor:pointer;box-shadow:0 4px 0 #4FC3F7;font-family:'Baloo 2',cursive}
+.option-btn:hover{background:#E1F5FE}
+.option-btn.correct{background:#C8E6C9!important;border-color:#2E7D32!important;color:#1B5E20!important;box-shadow:0 4px 0 #1B5E20!important}
+.option-btn.wrong{background:#FFCDD2!important;border-color:#C62828!important;color:#B71C1C!important;box-shadow:0 4px 0 #B71C1C!important}
+.match-container{display:flex;justify-content:space-between;width:100%;gap:16px;margin-bottom:16px}
+.match-column{display:flex;flex-direction:column;gap:12px;flex:1}
+.match-item{background:#fff;border:3px solid #CFD8DC;border-radius:15px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:72px;cursor:pointer}
+.match-item:hover{border-color:var(--blue);background:#E3F2FD}
+.match-item.selected{border-color:var(--accent);background:#FFF8E1}
+.match-item.matched{border-color:var(--primary);background:#E8F5E9;opacity:.6;pointer-events:none}
+.match-item.wrong{border-color:#C62828!important;background:#FFCDD2!important}
+.match-item .text-thumb{font-size:1.05rem;font-weight:bold;font-family:'Baloo 2',cursive;text-align:center}
+.missing-word-display{font-size:1.7rem;font-weight:bold;color:#1B5E20!important;background:#E3F2FD;padding:12px 28px;border-radius:20px;margin-bottom:18px;border:2px dashed #1565C0;font-family:'Baloo 2',cursive;letter-spacing:2px}
+.letters-options{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.letter-btn{background:#fff;border:3px solid #8E24AA;width:58px;height:58px;border-radius:50%;font-size:1.5rem;font-weight:bold;color:#4A148C!important;display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 5px 0 #6A1B9A;font-family:'Baloo 2',cursive}
+.target-pic{font-size:4.2rem;margin-bottom:12px;text-align:center}
+.drop-slots{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;justify-content:center}
+.letter-slot{width:46px;height:46px;border:3px dashed #B0BEC5;background:#ECEFF1;border-radius:12px;display:flex;justify-content:center;align-items:center;font-size:1.4rem;font-weight:bold;color:#1B5E20;font-family:'Baloo 2',cursive}
+.scrambled-letters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tile-btn{width:46px;height:46px;background:#FFE082;border:2px solid #FFB300;border-radius:12px;font-size:1.3rem;font-weight:bold;color:#E65100!important;display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 4px 0 #FFA000;font-family:'Baloo 2',cursive}
+.quiz-q{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.08);border-left:5px solid var(--blue);text-align:left}
+.quiz-q .qtext{font-size:1.05rem;margin-bottom:10px;font-weight:bold}
+.quiz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.quiz-opt{background:#F5F5F5;border:2px solid #E0E0E0;border-radius:12px;padding:9px;cursor:pointer;text-align:center;font-size:.95rem}
+.quiz-opt.picked{border-color:var(--blue);background:#E3F2FD}
+.quiz-opt.correct-ans{border-color:#2E7D32;background:#C8E6C9}
+.quiz-opt.wrong-ans{border-color:#C62828;background:#FFCDD2}
+.submit-quiz-btn{background:linear-gradient(135deg,#2E7D32,#1B5E20);color:#fff;border:none;padding:14px 36px;border-radius:25px;font-size:1.08rem;font-weight:bold;cursor:pointer;margin-top:10px;box-shadow:0 4px 10px rgba(46,125,50,.4);font-family:'Baloo 2',cursive}
+.quiz-score-box{background:#FFF9C4;border:2px solid #FBC02D;border-radius:18px;padding:16px;text-align:center;font-size:1.15rem;font-weight:bold;margin-bottom:16px}
+table.vocab-table{width:100%;border-collapse:collapse}
+.vocab-table th{background:var(--primary);color:#fff;padding:10px;font-size:.92rem;font-family:'Baloo 2',cursive}
+.vocab-table td{padding:9px;border-bottom:1px solid #eee;font-size:1rem;text-align:center}
+.vocab-table tr:nth-child(even){background:#FAFAFA}
+.vocab-emoji{font-size:1.4rem}
+.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.7);z-index:100;display:none;justify-content:center;align-items:center;padding:20px}
+.modal-overlay.active{display:flex}
+.reward-card{background:#fff;border-radius:30px;padding:28px;text-align:center;max-width:460px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.3);border:5px solid #FFD54F}
+.reward-icon{font-size:3.2rem;margin-bottom:8px}
+.reward-title{color:#1B5E20;font-size:1.7rem;margin-bottom:6px}
+.reward-subtitle{color:#E65100;font-size:1.05rem;margin-bottom:16px}
+.primary-action-btn{background:linear-gradient(135deg,#2E7D32,#1B5E20);color:#fff;border:none;padding:12px 26px;border-radius:25px;font-size:1.02rem;font-weight:bold;cursor:pointer;font-family:'Baloo 2',cursive}
+.instructions-list{text-align:left;line-height:1.85;font-size:1rem;background:#F5F5F5;padding:18px;border-radius:15px;width:100%}
+.instructions-list li{margin-bottom:8px}
+.qa-line{background:#F1F8E9;border-radius:12px;padding:10px 14px;margin-bottom:10px;text-align:left}
+.qa-line .q{font-weight:bold;color:#1B5E20!important}
+.qa-line .a{display:none;color:#BF360C!important;margin-top:6px}
+.qa-line .a.show{display:block}
+.reveal-btn{background:var(--purple);color:#fff;border:none;padding:6px 14px;border-radius:14px;font-size:.82rem;cursor:pointer;margin-top:6px;font-family:'Baloo 2',cursive}
+.qp-section{background:#E8F5E9;border:2px solid #81C784;border-radius:16px;padding:16px;margin-bottom:16px;text-align:left}
+.qp-heading{color:#1B5E20;font-size:1.05rem;font-weight:800;margin-bottom:10px;border-bottom:2px dashed #81C784;padding-bottom:6px;font-family:'Baloo 2',cursive}
+.qp-q{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;border-left:4px solid var(--teal);font-size:.98rem;line-height:1.65}
+.qp-q .qnum{font-weight:bold;color:var(--teal)}
+.bio-card{background:#E8F5E9;border-radius:16px;padding:14px;margin-bottom:12px;border:2px solid #A5D6A7;text-align:left}
+.bio-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #C8E6C9;flex-wrap:wrap}
+.bio-label{font-weight:bold;color:#1B5E20;min-width:140px}
+.bio-photo{font-size:3rem;text-align:center;margin-bottom:8px}
+.seq-item{background:#fff;border:2px solid #CFD8DC;border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left}
+.seq-item.selected{border-color:var(--accent);background:#FFF8E1}
+.seq-item.correct{border-color:#2E7D32;background:#E8F5E9}
+.seq-num{background:var(--blue);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
+.progress-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:8px;border:2px solid #E0E0E0}
+.progress-row.done{border-color:#2E7D32;background:#E8F5E9}
+.progress-big-bar{width:100%;height:22px;background:#ECEFF1;border-radius:12px;overflow:hidden;margin-bottom:16px;border:2px solid #CFD8DC}
+.progress-big-fill{height:100%;background:linear-gradient(90deg,#2E7D32,#8BC34A);text-align:center;color:#fff;font-weight:800;font-size:.85rem;line-height:22px;transition:width .5s ease}
+.diary-page{background:#FFFDE7;border:2px dashed #FBC02D;border-radius:14px;padding:14px;margin-bottom:12px;text-align:left}
+.letter-page{background:#E3F2FD;border:2px dashed #64B5F6;border-radius:14px;padding:14px;margin-bottom:12px;text-align:left}
+.poster-box{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border:3px solid #81C784;border-radius:16px;padding:16px;text-align:center;margin-bottom:12px}
+.script-line{background:#fff;border-radius:10px;padding:8px 12px;margin-bottom:8px;border-left:4px solid #7E57C2;text-align:left}
+.script-line b{color:#5E35B1}
+.choose-wrap{display:flex;flex-direction:column;align-items:center;width:100%;max-width:580px;margin:0 auto}
+.unit-qp-paper{background:#fff;border:2px solid #333;border-radius:8px;padding:26px 30px;font-family:'Times New Roman',Times,serif;color:#111;line-height:1.6;text-align:left}
+.unit-qp-paper .qp-school{text-align:center;font-size:1.05rem;font-weight:bold;margin-bottom:4px}
+.unit-qp-paper .qp-title{text-align:center;font-size:1.3rem;font-weight:bold;margin:8px 0 4px;text-decoration:underline}
+.unit-qp-paper .qp-meta{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:.95rem;margin:12px 0 16px;border-bottom:2px solid #333;padding-bottom:10px}
+.unit-qp-paper .qp-act{margin-bottom:20px}
+.unit-qp-paper .qp-act-h{font-weight:bold;font-size:1.02rem;margin-bottom:8px;border-left:4px solid #1B5E20;padding-left:10px}
+.unit-qp-paper .qp-act p,.unit-qp-paper .qp-act li{font-size:.98rem;margin-bottom:6px}
+.unit-qp-paper .qp-lines{border-bottom:1px dotted #999;height:22px;margin:4px 0}
+.unit-qp-paper .qp-footer{text-align:center;margin-top:22px;font-size:.9rem;border-top:1px solid #999;padding-top:10px}
+.note-box{background:#E3F2FD;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:.95rem;text-align:left}
+table.lit-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+.lit-table th{background:#1565C0;color:#fff;padding:8px}
+.lit-table td{border:1px solid #BBDEFB;padding:8px;text-align:left}
+@media print{
+header,.progress-container,.section-header,.controls,.btn-menu,.home-card .menu-grid,.listen-btn-big,.reveal-model-btn,.reveal-btn,.check-btn,.submit-quiz-btn,.replay-btn,.mini-play,.read-all-btn,.no-print{display:none!important}
+body{background:#fff!important}
+.content-box{box-shadow:none;border:none;max-width:100%!important;padding:0!important}
+.model-answer-box{display:block!important}
+.unit-qp-paper{border:none;padding:0;box-shadow:none}
+#unitQPScreen.screen{display:flex!important}
+#unitQPScreen .section-header{display:none!important}
+}
+@media (max-width:600px){.main-title{font-size:1.35rem}.sub-title{font-size:.95rem}.options-grid{grid-template-columns:1fr}.match-container{flex-direction:column}.quiz-opts{grid-template-columns:1fr}.story-para p{font-size:.95rem}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+<div id="app">
+<header>
+<div class="logo-area" onclick="showScreen('homeScreen')"><div style="font-size:1.7rem">⚔️</div><div><h1>Trials and Triumphs</h1><span>STD 10 · UNIT 1</span><div class="sub ml">പത്താം ക്ലാസ് • യൂണിറ്റ് 1</div></div></div>
+<div class="stats-bar"><div class="stat-item">⭐ <span id="valScore">0</span></div><div class="stat-item">❤️ <span id="valLives">5</span></div><div class="stat-item">🏆 <span id="valStars">0</span></div></div>
+<div class="controls">
+<button class="icon-btn" id="btnAudioToggle" onclick="toggleAudio()" title="Sound">🔊</button>
+<button class="icon-btn" onclick="printPage()" title="Print">🖨️</button>
+<button class="icon-btn" onclick="downloadPage()" title="Download">⬇️</button>
+<button class="icon-btn" onclick="toggleFullscreen()" title="Full Screen">⛶</button>
+<button class="icon-btn" onclick="showScreen('homeScreen')" title="Home">🏠</button>
+</div>
+</header>
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+<div id="homeScreen" class="screen active">
+<div class="home-card">
+<h1 class="main-title">⚔️ Trials and Triumphs</h1>
+<h2 class="sub-title">UNIT 1 : TRIALS AND TRIUMPHS</h2>
+<div class="author-tag ml">Prepared by: Smart Vidhya</div>
+<div class="quote-banner">“It is only with the heart that one can see rightly; what is essential is invisible to the eye.” — The Little Prince</div>
+<div class="menu-grid">
+<button class="btn-menu b1" onclick="openChoose('read')">📖 Read the Texts</button>
+<button class="btn-menu b2" onclick="openChoose('learn')">🗂️ Learn Words</button>
+<button class="btn-menu b6" onclick="openChoose('activities')">📝 Textbook Activities</button>
+<button class="btn-menu b3" onclick="openChoose('games')">🎮 Challenge Games</button>
+<button class="btn-menu b4" onclick="openChoose('quiz')">❓ Unit Quiz</button>
+<button class="btn-menu b10" onclick="showScreen('modelQPScreen')">📋 Model Question Paper</button>
+<button class="btn-menu b18" onclick="showScreen('unitQPScreen')">📄 Unit Question Paper</button>
+<button class="btn-menu b7" onclick="openChoose('vocab')">📚 Glossary</button>
+<button class="btn-menu b5" onclick="showScreen('bioScreen')">👤 About the Authors</button>
+<button class="btn-menu b11" onclick="openChoose('diary')">📔 Diary / Podcast</button>
+<button class="btn-menu b12" onclick="openChoose('letter')">✉️ Letter &amp; News</button>
+<button class="btn-menu b13" onclick="openChoose('roleplay')">🎭 Role Play / Skit</button>
+<button class="btn-menu b14" onclick="openChoose('grammar')">✏️ Language Lab</button>
+<button class="btn-menu b15" onclick="openChoose('rhetoric')">🎭 Rhetoric &amp; Irony</button>
+<button class="btn-menu b16" onclick="openChoose('wordfun')">🔤 Word Craft</button>
+<button class="btn-menu b9" onclick="openChoose('poster')">🪧 Poster / Values</button>
+<button class="btn-menu b17" onclick="showScreen('loginScreen')">🌅 Let’s Log In</button>
+<button class="btn-menu b18" onclick="showScreen('progressScreen')">📊 My Progress</button>
+<button class="btn-menu b8" onclick="showScreen('instructionsScreen')">ℹ️ Instructions</button>
+</div>
+</div>
+</div>
+
+<div id="chooseScreen" class="screen">
+<div class="section-header"><div class="section-title" id="chooseTitle">Choose a Text</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="content-box"><div class="choose-wrap" id="chooseList"></div></div>
+</div>
+
+<div id="contentScreen" class="screen">
+<div class="section-header"><div class="section-title" id="contentTitle">Content</div><button class="back-btn" id="contentBackBtn" onclick="goBackFromContent()">Back</button></div>
+<div class="content-box" id="contentBody"></div>
+</div>
+
+<div id="gamesMenuScreen" class="screen">
+<div class="section-header"><div class="section-title" id="gamesMenuTitle">🎮 Challenge Games</div><button class="back-btn" onclick="openChoose('games')">Back</button></div>
+<div class="menu-grid" style="max-width:720px;margin:10px auto" id="gamesButtons"></div>
+</div>
+
+<div id="game1Screen" class="screen"><div class="game-box"><div class="game-instruction">🎮 Choose the correct word for the clue!</div><div class="g1-image-box" id="g1ImgBox"></div><div class="options-grid" id="g1OptionsGrid"></div></div></div>
+<div id="game2Screen" class="screen"><div class="game-box"><div class="game-instruction">🔗 Match the word with its meaning!</div><div class="match-container"><div class="match-column" id="g2PicsCol"></div><div class="match-column" id="g2WordsCol"></div></div></div></div>
+<div id="game3Screen" class="screen"><div class="game-box"><div class="game-instruction">🔍 Find the missing letter!</div><div class="g1-image-box" id="g3ImgBox"></div><div class="missing-word-display" id="g3WordDisplay"></div><div class="letters-options" id="g3LettersGrid"></div></div></div>
+<div id="game4Screen" class="screen"><div class="game-box"><div class="game-instruction">🧩 Build the word!</div><div class="target-pic" id="g4ImgBox"></div><div class="drop-slots" id="g4Slots"></div><div class="scrambled-letters" id="g4Tiles"></div></div></div>
+<div id="game5Screen" class="screen"><div class="game-box"><div class="game-instruction">🎧 Listen and choose the word!</div><button class="listen-btn-big" id="g5ReplayBtn">🔊</button><div class="options-grid" id="g5OptionsGrid"></div></div></div>
+<div id="game6Screen" class="screen"><div class="game-box"><div class="game-instruction">🌟 Pick the English word for the meaning!</div><div class="meaning-box ml" id="g6MeaningBox"></div><div class="options-grid" id="g6OptionsGrid"></div></div></div>
+<div id="game7Screen" class="screen"><div class="game-box"><div class="game-instruction">📋 Arrange events in the correct order!</div><div id="g7SeqList" style="width:100%"></div><button class="check-btn" onclick="checkSequence()">✅ Check Order</button><div class="result-msg" id="g7Result"></div></div></div>
+<div id="game8Screen" class="screen"><div class="game-box"><div class="game-instruction">🎭 Who said / did this?</div><div class="meaning-box" id="g8QuoteBox" style="font-size:1.08rem"></div><div class="options-grid" id="g8OptionsGrid"></div></div></div>
+<div id="game9Screen" class="screen"><div class="game-box"><div class="game-instruction">🔄 Literary device / idea</div><div class="meaning-box" id="g9PromptBox" style="font-size:1.08rem"></div><div class="options-grid" id="g9OptionsGrid"></div></div></div>
+<div id="game10Screen" class="screen"><div class="game-box"><div class="game-instruction">📝 Complete the sentence!</div><div class="meaning-box" id="g10SentBox" style="font-size:1.08rem"></div><div class="options-grid" id="g10OptionsGrid"></div></div></div>
+
+<div id="modelQPScreen" class="screen"><div class="section-header"><div class="section-title">📋 Model Question Paper</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div><div class="content-box" id="modelQPContainer"></div></div>
+<div id="unitQPScreen" class="screen">
+<div class="section-header"><div class="section-title">📄 Unit Question Paper</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="content-box" style="max-width:900px">
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px" class="no-print">
+<button class="btn-menu b1" style="padding:10px 22px;box-shadow:0 4px 0 rgba(0,0,0,.2)" onclick="printUnitQP()">🖨️ Print Question Paper</button>
+<button class="btn-menu b3" style="padding:10px 22px;box-shadow:0 4px 0 rgba(0,0,0,.2)" onclick="downloadUnitQPasPDF()">⬇️ Download as PDF</button>
+</div>
+<div id="unitQPPaper" class="unit-qp-paper"></div>
+</div>
+</div>
+<div id="bioScreen" class="screen"><div class="section-header"><div class="section-title">👤 About the Authors</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div><div class="content-box" id="bioContainer"></div></div>
+<div id="loginScreen" class="screen"><div class="section-header"><div class="section-title">🌅 Let’s Log In / Theme</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div><div class="content-box" id="loginContainer"></div></div>
+<div id="progressScreen" class="screen"><div class="section-header"><div class="section-title">📊 My Progress</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div><div class="content-box" id="progressContainer"></div></div>
+<div id="instructionsScreen" class="screen">
+<div class="section-header"><div class="section-title">ℹ️ Instructions</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="content-box"><div class="instructions-list ml"><ul>
+<li>ഹോം പേജിൽ പാഠങ്ങളുടെ പേര് കാണില്ല. ഓരോ ബട്ടണും അമർത്തിയാൽ <b>മൂന്ന് പാഠങ്ങൾ</b> വരും.</li>
+<li><b>3 പാഠങ്ങൾ:</b> 1) A Very Old Man with Enormous Wings (Short story) 2) In the Attic (Survivor testimony) 3) “Friends, Romans, Countrymen...” (Dramatic speech)</li>
+<li>Textbook Activities — SCERT Class X Unit 1 പ്രവർത്തനങ്ങൾ അതേ രൂപത്തിൽ (Let’s rewind, character sketch, letter, news report, diary, caption, write-up, skit, rhetoric, idioms, phrasal verbs, modals, adjectives, signposting, values fair).</li>
+<li>ഗെയിമുകൾ പത്താം ക്ലാസിന് യോജിച്ചവയാണ്: literary devices, irony, sequence, who-said, vocab, sentence completion.</li>
+<li>Model QP / Unit QP — മുഴുവൻ യൂണിറ്റിനും. Unit QP-യിൽ ആൻസർ ഇല്ല; Print / PDF ലഭ്യമാണ്.</li>
+</ul></div></div>
+</div>
+</div>
+
+<div class="modal-overlay" id="rewardModal"><div class="reward-card"><div class="reward-icon">🏅</div><h2 class="reward-title">Excellent!</h2><p class="reward-subtitle">You completed this challenge!</p><button class="primary-action-btn" onclick="closeRewardModal()">Continue</button></div></div>
+
+<script>
+let state={score:0,lives:5,stars:0,audioEnabled:true,activeGame:null,currentGameIndex:0,gameQueue:[],quizSubmitted:false,currentSection:null,currentLesson:null,lastChooseSection:null,visited:{}};
+const LESSONS=[
+{id:'wings',emoji:'🪽',title:'A Very Old Man with Enormous Wings',sub:'Short story · Gabriel García Márquez'},
+{id:'attic',emoji:'🎹',title:'In the Attic',sub:'Survivor testimony · Władysław Szpilman'},
+{id:'caesar',emoji:'🎭',title:'Friends, Romans, Countrymen…',sub:'Dramatic speech · William Shakespeare'}
+];
+const SECTION_TITLES={read:'📖 Choose a Text to Read',learn:'🗂️ Learn Words – Choose Text',activities:'📝 Textbook Activities – Choose Text',games:'🎮 Games – Choose Text',quiz:'❓ Quiz – Choose Text',vocab:'📚 Glossary – Choose Text',diary:'📔 Diary / Podcast – Choose Text',letter:'✉️ Letter & News – Choose Text',roleplay:'🎭 Role Play / Skit – Choose Text',grammar:'✏️ Language Lab – Choose Text',rhetoric:'🎭 Rhetoric & Irony – Choose Text',wordfun:'🔤 Word Craft – Choose Text',poster:'🪧 Poster / Values – Choose Text'};
+
+let audioCtx=null,chosenVoice=null;
+function initAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)()}
+function playSound(type){if(!state.audioEnabled)return;initAudio();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.connect(gain);gain.connect(audioCtx.destination);const now=audioCtx.currentTime;if(type==='correct'){osc.type='sine';osc.frequency.setValueAtTime(523.25,now);osc.frequency.exponentialRampToValueAtTime(783.99,now+.3);gain.gain.setValueAtTime(.28,now);gain.gain.exponentialRampToValueAtTime(.01,now+.4);osc.start(now);osc.stop(now+.4)}else if(type==='wrong'){osc.type='sawtooth';osc.frequency.setValueAtTime(220,now);osc.frequency.linearRampToValueAtTime(130,now+.3);gain.gain.setValueAtTime(.28,now);gain.gain.exponentialRampToValueAtTime(.01,now+.35);osc.start(now);osc.stop(now+.35)}else if(type==='click'){osc.type='triangle';osc.frequency.setValueAtTime(400,now);gain.gain.setValueAtTime(.12,now);gain.gain.exponentialRampToValueAtTime(.01,now+.08);osc.start(now);osc.stop(now+.08)}else if(type==='fanfare'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.setValueAtTime(f,now+i*.12);g.gain.setValueAtTime(.18,now+i*.12);g.gain.exponentialRampToValueAtTime(.01,now+i*.12+.3);o.start(now+i*.12);o.stop(now+i*.12+.3)})}}
+function pickVoice(){if(!('speechSynthesis'in window))return null;const voices=window.speechSynthesis.getVoices();if(!voices.length)return null;chosenVoice=voices.find(v=>v.lang==='en-IN')||voices.find(v=>v.lang==='en-GB')||voices.find(v=>v.lang&&v.lang.startsWith('en'))||voices[0];return chosenVoice}
+function speakText(text,onend){if(!state.audioEnabled){if(onend)onend();return}if('speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';u.rate=.9;u.pitch=1;const v=chosenVoice||pickVoice();if(v)u.voice=v;if(onend)u.onend=onend;u.onerror=function(){if(onend)onend()};window.speechSynthesis.speak(u)}else if(onend)onend()}
+function toggleAudio(){state.audioEnabled=!state.audioEnabled;document.getElementById('btnAudioToggle').innerText=state.audioEnabled?'🔊':'🔇';if(!state.audioEnabled)window.speechSynthesis.cancel()}
+function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen().catch(()=>{})}else if(document.exitFullscreen){document.exitFullscreen()}}
+function printPage(){playSound('click');window.print()}
+function downloadPage(){playSound('click');try{const htmlContent="<!DOCTYPE html>\\n"+document.documentElement.outerHTML;const blob=new Blob([htmlContent],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Trials_and_Triumphs_STD10_Unit1.html';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),3000)}catch(e){alert('Download not supported. Use Print.')}}
+function updateStatsUI(){document.getElementById('valScore').innerText=state.score;document.getElementById('valLives').innerText=state.lives;document.getElementById('valStars').innerText=state.stars;document.getElementById('progressBar').style.width=Math.min(100,state.score/3)+'%'}
+function showRewardModal(){playSound('fanfare');document.getElementById('rewardModal').classList.add('active')}
+function closeRewardModal(){document.getElementById('rewardModal').classList.remove('active');showScreen('homeScreen')}
+function revealModel(id,btn){const el=document.getElementById(id);const showing=el.style.display==='block';el.style.display=showing?'none':'block';if(!showing){state.score+=5;updateStatsUI();if(btn)btn.innerText='🙈 Hide Model'}else if(btn){btn.innerText='💡 Show Model Answer'}}
+function genericCheck(selClass,resultId){const sels=document.querySelectorAll('.'+selClass);let correct=0;sels.forEach(s=>{if(s.value===s.dataset.ans){s.style.borderColor='#2E7D32';correct++}else{s.style.borderColor='#C62828'}});const r=document.getElementById(resultId);r.style.color=correct===sels.length?'#1B5E20':'#B71C1C';r.innerText=`Score: ${correct}/${sels.length}  ${correct===sels.length?'Excellent!':'Try again!'}`;if(correct===sels.length){state.score+=15;state.stars+=1;updateStatsUI();playSound('correct')}else{playSound('wrong')}}
+
+const WINGS_STORY=[
+'The light was weak, even at noon. When Pelayo was coming back to the house, it was hard for him to see what was moving and groaning in the rear of the courtyard.',
+'He had to go very close to see that it was an old man, a very old man. The man was lying face down in the mud. In spite of his tremendous efforts, the man couldn\'t get up, impeded by his enormous wings.',
+'Frightened by the sight, Pelayo ran to get Elisenda, his wife. She was putting compresses on their sick child. They both looked at the fallen body.',
+'The man was dressed like a ragpicker. There were only a few faded hairs left on his bald skull and very few teeth in his mouth. His pitiful condition seemed that of a drenched great-grandfather. This took away any sense of grandeur he might have had. His huge buzzard wings, dirty and half-plucked, were entangled in the mud.',
+'He answered in an incomprehensible dialect with a strong sailor\'s voice. They concluded that he was a lonely castaway from some foreign ship, wrecked by the storm.',
+'Then they called in a neighbour woman. All she needed was one look. "He\'s an angel," she told them. "He must have been coming for the child, but the poor fellow is so old that the rain knocked him down."',
+'On the following day everyone knew that a flesh-and-blood angel was held captive in Pelayo\'s house. Before going to bed, Pelayo dragged him out of the mud and locked him up with the hens in the chicken coop.',
+'A short time afterward the child woke up without a fever. Then they felt magnanimous. They decided to put the angel on a raft with provisions and leave him to his fate on the high seas. But at dawn they found the whole neighbourhood in front of the chicken coop having fun with the angel.',
+'They fenced the yard and charged five cents for admission. The curious and the most unfortunate invalids came in search of health. In less than a week they had crammed their rooms with money.',
+'The angel\'s only supernatural virtue seemed to be patience. He was patient when the hens pecked at him, when cripples pulled out his feathers, and even when people threw stones at him to make him rise.',
+'A travelling show arrived: a woman changed into a spider. The fee was less, so people flocked to see her instead. With the money saved, Pelayo and Elisenda built a two-storey mansion. Pelayo set up a rabbit warren and gave up his job as a bailiff. Elisenda bought satin pumps and dresses of iridescent silk.',
+'The chicken coop collapsed. The angel dragged himself about like a stray dying man. A doctor was surprised by the logic of his wings — they seemed so natural on a human organism.',
+'At the beginning of December large, stiff feathers began to grow on his wings. One morning Elisenda found the angel in his first clumsy attempts at flight. Then he gained altitude and passed over the last houses, holding himself up with the risky flapping of a senile vulture.',
+'She kept watching until he was no longer an annoyance in her life but an imaginary dot on the horizon of the sea.'
+];
+const ATTIC_STORY=[
+'I slumped on the chair by the larder door. It was some time before I stammered, "Do what you like to me. I\'m not moving from here." "I\'ve no intention of doing anything to you!" the officer said. Then he asked, "What do you do for a living?" "I\'m a pianist."',
+'We went into the next room where a piano stood by the wall. "Play something!" He added reassuringly, "If anyone comes, you can hide in the larder and I\'ll say it was me trying the instrument out."',
+'My fingers were stiff and covered with dirt. I played Chopin\'s Nocturne in C sharp minor. When I finished, I heard a shot down below — a harsh, loud German noise.',
+'The officer sighed. "I\'ll take you out of the city, to a village. You\'ll be safer there." I shook my head. "I can\'t leave this place." Only now did he understand. "You\'re Jewish?" "Yes." "In that case I see you really can\'t leave. Where are you hiding?" "In the attic."',
+'He discovered a loft of boards above the entrance and said I should hide there. He asked if I had anything to eat. "No." "I\'ll bring you some food." I asked, "Are you German?" He almost shouted, "Yes, I am! And ashamed of it, after everything that\'s been happening." He shook hands and left.',
+'Three days later he returned in the dark with loaves and jam. "Just hang on a few more weeks — the war will be over by spring at the latest. You must hang on, do you hear?"',
+'On 12 December he came for the last time with more bread and a warm eiderdown. He was leaving Warsaw with his detachment. "If you and I have survived this inferno for over five years, it\'s obviously God\'s will for us to live."',
+'Szpilman gave him his name: "If I survive, I\'ll be working for Polish Radio again. If I can help you then, remember my name: Szpilman, Polish Radio."',
+'Christmas and New Year 1945 passed in the dark attic among rats and mice. On 15 January artillery shook the building. Then radio loudspeakers announced in Polish the defeat of Germany and the liberation of Warsaw.',
+'Szpilman put on the German military overcoat the officer had left him. A woman saw him and shrieked, "A German!" A guard fired. He rushed back to the attic. Polish soldiers surrounded the building. He shouted, "Don\'t shoot! I\'m Polish!"',
+'A lieutenant roared, "Then why don\'t you come down? And what are you doing in the German coat?" Only after a closer look did they believe him. After two weeks of care he walked the streets of Warsaw a free man for the first time in almost six years.',
+'He looked toward the north, where the ghetto had been, where half a million Jews had been murdered — there was nothing left of it. Tomorrow he must begin a new life, with nothing but death behind him.'
+];
+const CAESAR_LINES=[
+'Friends, Romans, countrymen, lend me your ears; I come to bury Caesar, not to praise him.',
+'The evil that men do lives after them; The good is oft interred with their bones; So let it be with Caesar.',
+'The noble Brutus Hath told you Caesar was ambitious: If it were so, it was a grievous fault; And grievously hath Caesar answered it.',
+'Here, under leave of Brutus and the rest, — For Brutus is an honourable man; So are they all, all honourable men, — Come I to speak in Caesar\'s funeral.',
+'He was my friend, faithful and just to me: But Brutus says he was ambitious; And Brutus is an honourable man.',
+'He hath brought many captives home to Rome, Whose ransoms did the general coffers fill: Did this in Caesar seem ambitious?',
+'When that the poor have cried, Caesar hath wept: Ambition should be made of sterner stuff: Yet Brutus says he was ambitious; And Brutus is an honourable man.',
+'You all did see that on the Lupercal I thrice presented him a kingly crown, Which he did thrice refuse: was this ambition?',
+'Yet Brutus says he was ambitious; And, sure, he is an honourable man. I speak not to disprove what Brutus spoke, But here I am to speak what I do know.',
+'You all did love him once, not without cause: What cause withholds you, then, to mourn for him?',
+'O judgement, thou art fled to brutish beasts, And men have lost their reason! — Bear with me; My heart is in the coffin there with Caesar, And I must pause till it come back to me.'
+];
+
+const WINGS_QA=[
+['Why does the sight of the old man frighten Pelayo?','Because he sees a very old man lying in the mud, groaning, unable to rise because of enormous wings — a strange, frightening sight.'],
+['Why was the neighbour woman sure he was an angel?','She believed he had been coming for the sick child, but was so old that the rain knocked him down.'],
+['Why do people treat the old man like a circus animal?','They toss him food through the coop, pull his feathers and throw stones — curiosity and spectacle replace reverence.'],
+['What is the old man\'s only "supernatural virtue"?','Patience — he endures pecking hens, pulled feathers and stones without protest.'],
+['Why does Elisenda sigh with relief when he flies away?','He is no longer an annoyance; she is relieved both for herself and for him as he becomes a distant dot on the horizon.'],
+['What elements of magical realism appear in the story?','A flesh-and-blood angel with buzzard wings in a muddy courtyard; miracles expected but never clearly granted; the spider-woman sideshow.']
+];
+const ATTIC_QA=[
+['What was the officer\'s attitude to Szpilman?','He meant no harm, asked him to play, hid him, brought food and an eiderdown, and was ashamed of being German after the atrocities.'],
+['Why was Szpilman hesitant to play?','He had not practised for two and a half years; his fingers were stiff, dirty, and his nails uncut; he also feared discovery.'],
+['What was surprising about "the war will be over by spring"?','A German officer was predicting Germany\'s defeat and encouraging a Jewish survivor to hang on.'],
+['Why was Szpilman almost shot by Polish soldiers?','He was wearing a German overcoat left by the officer; a woman mistook him for a German.'],
+['How do luck, chance and kindness help him survive?','The officer finds him, hides him, feeds him; the loft is never searched; liberation comes before street fighting destroys him.'],
+['Why is this classified as survivor testimony?','It is a first-person memoir of lived Holocaust experience, not invented fiction — it bears witness to history.']
+];
+const CAESAR_QA=[
+['What is the occasion of Antony\'s speech?','Caesar\'s funeral, after Brutus has justified the assassination to the Roman citizens.'],
+['What is the purpose of the speech?','Apparently to bury Caesar; actually to turn the crowd against the conspirators and avenge Caesar.'],
+['What does the repetition of "Brutus is an honourable man" suggest?','Verbal irony — Antony repeats it until the crowd hears the opposite: that Brutus is not honourable.'],
+['How does Antony use rhetoric?','Irony, rhetorical questions, contrast of Caesar\'s deeds with the charge of ambition, pathos ("my heart is in the coffin"), and gradual reversal of the mob.'],
+['What impact does the speech have?','The crowd turns against Brutus and Cassius and seeks to avenge Caesar\'s murder.'],
+['Name two literary devices in the speech.','Verbal irony; rhetorical questions; repetition; metaphor ("heart is in the coffin"); alliteration.']
+];
+
+const VOCAB_BY_LESSON={
+wings:[
+{id:'impede',word:'impede',meaning:'തടസ്സപ്പെടുത്തുക / hinder',letters:['i','m','p','e','d','e'],missingLetter:'e',missingDisplay:'imped_',emoji:'🚫'},
+{id:'grandeur',word:'grandeur',meaning:'മഹത്വം / impressive splendour',letters:['g','r','a','n','d','e','u','r'],missingLetter:'u',missingDisplay:'grande_r',emoji:'👑'},
+{id:'castaway',word:'castaway',meaning:'കപ്പൽച്ചേതത്തിൽ ഒറ്റപ്പെട്ടയാൾ',letters:['c','a','s','t','a','w','a','y'],missingLetter:'a',missingDisplay:'cast_way',emoji:'🚢'},
+{id:'magnanimous',word:'magnanimous',meaning:'ഉദാരമനസ്കൻ / generous',letters:['m','a','g','n','a','n','i','m','o','u','s'],missingLetter:'i',missingDisplay:'magnan_mous',emoji:'💛'},
+{id:'invalid',word:'invalid',meaning:'രോഗിയോ വികലാംഗനോ ആയ ആൾ',letters:['i','n','v','a','l','i','d'],missingLetter:'a',missingDisplay:'inv_lid',emoji:'🩺'},
+{id:'senile',word:'senile',meaning:'വാർദ്ധക്യത്തിൽ ബുദ്ധിമാന്ദ്യം',letters:['s','e','n','i','l','e'],missingLetter:'i',missingDisplay:'sen_le',emoji:'👴'},
+{id:'iridescent',word:'iridescent',meaning:'മഴവില്ലുപോലെ തിളങ്ങുന്ന',letters:['i','r','i','d','e','s','c','e','n','t'],missingLetter:'e',missingDisplay:'irid_scent',emoji:'🌈'}
+],
+attic:[
+{id:'slump',word:'slump',meaning:'തളർന്ന് ഇരിക്കുക / fall limply',letters:['s','l','u','m','p'],missingLetter:'u',missingDisplay:'sl_mp',emoji:'😔'},
+{id:'larder',word:'larder',meaning:'ഭക്ഷണം സൂക്ഷിക്കുന്ന മുറി',letters:['l','a','r','d','e','r'],missingLetter:'a',missingDisplay:'l_rder',emoji:'🍞'},
+{id:'loft',word:'loft',meaning:'മേൽക്കൂരയ്ക്കടിയിലെ ഇടം',letters:['l','o','f','t'],missingLetter:'o',missingDisplay:'l_ft',emoji:'🏠'},
+{id:'inferno',word:'inferno',meaning:'നരകതുല്യമായ അവസ്ഥ / hellish place',letters:['i','n','f','e','r','n','o'],missingLetter:'e',missingDisplay:'inf_rno',emoji:'🔥'},
+{id:'eiderdown',word:'eiderdown',meaning:'തൂവൽ നിറച്ച ഊഷ്മള പുതപ്പ്',letters:['e','i','d','e','r','d','o','w','n'],missingLetter:'i',missingDisplay:'e_derdown',emoji:'🛏️'},
+{id:'ghetto',word:'ghetto',meaning:'അരികുവൽക്കരിക്കപ്പെട്ടവർക്കുള്ള പ്രദേശം',letters:['g','h','e','t','t','o'],missingLetter:'e',missingDisplay:'gh_tto',emoji:'🏚️'},
+{id:'artillery',word:'artillery',meaning:'യുദ്ധത്തിലെ വൻ തോക്കുകൾ',letters:['a','r','t','i','l','l','e','r','y'],missingLetter:'i',missingDisplay:'art_llery',emoji:'💥'}
+],
+caesar:[
+{id:'interred',word:'interred',meaning:'കുഴിച്ചുമൂടപ്പെട്ട / buried',letters:['i','n','t','e','r','r','e','d'],missingLetter:'e',missingDisplay:'int_rred',emoji:'⚰️'},
+{id:'ambitious',word:'ambitious',meaning:'അധികാരമോഹമുള്ള',letters:['a','m','b','i','t','i','o','u','s'],missingLetter:'i',missingDisplay:'amb_tious',emoji:'👑'},
+{id:'coffers',word:'coffers',meaning:'രാജ്യത്തിന്റെ ഖജനാവ് / treasury',letters:['c','o','f','f','e','r','s'],missingLetter:'o',missingDisplay:'c_ffers',emoji:'💰'},
+{id:'Lupercal',word:'Lupercal',meaning:'പുരാതന റോമൻ ഉത്സവം',letters:['L','u','p','e','r','c','a','l'],missingLetter:'e',missingDisplay:'Lup_rcal',emoji:'🎉'},
+{id:'honourable',word:'honourable',meaning:'മാന്യൻ (ഇവിടെ വാക്കാൽ വിരുദ്ധാർത്ഥം)',letters:['h','o','n','o','u','r','a','b','l','e'],missingLetter:'u',missingDisplay:'hono_rable',emoji:'⚖️'},
+{id:'eulogy',word:'eulogy',meaning:'മരണാനന്തര സ്തുതിപ്രസംഗം',letters:['e','u','l','o','g','y'],missingLetter:'u',missingDisplay:'e_logy',emoji:'🎤'}
+]
+};
+
+const QUIZ_BY_LESSON={
+wings:[
+{q:'The old man could not get up because he was impeded by his ______.',opts:['chains','enormous wings','illness','crowd'],ans:1},
+{q:'The neighbour woman declared that the old man was an ______.',opts:['actor','angel','sailor','doctor'],ans:1},
+{q:'Pelayo locked the old man in the ______.',opts:['shed','mansion','chicken coop','church'],ans:2},
+{q:'The couple charged ______ cents for admission.',opts:['two','five','ten','fifty'],ans:1},
+{q:'People later flocked to see a woman changed into a ______.',opts:['bird','spider','fish','tree'],ans:1},
+{q:'The story is an example of ______.',opts:['science fiction','magical realism','pure history','satire only'],ans:1}
+],
+attic:[
+{q:'Szpilman told the officer he was a ______.',opts:['soldier','pianist','doctor','teacher'],ans:1},
+{q:'He played Chopin\'s ______ in C sharp minor.',opts:['Waltz','Nocturne','Polonaise','Prelude'],ans:1},
+{q:'The officer was ______ of being German after the atrocities.',opts:['proud','ashamed','unaware','joyful'],ans:1},
+{q:'The officer asked Szpilman to ______ until spring.',opts:['escape','hang on','fight','surrender'],ans:1},
+{q:'Szpilman was almost shot because he wore a ______ overcoat.',opts:['Polish','German','Russian','civilian'],ans:1},
+{q:'The memoir was later filmed as ______.',opts:['Schindler\'s List','The Pianist','Warsaw 1945','Night'],ans:1}
+],
+caesar:[
+{q:'Antony says he comes to ______ Caesar, not to praise him.',opts:['crown','bury','judge','follow'],ans:1},
+{q:'"Brutus is an honourable man" is an example of ______.',opts:['simile','verbal irony','hyperbole','onomatopoeia'],ans:1},
+{q:'Caesar thrice refused a ______ on the Lupercal.',opts:['sword','kingly crown','speech','ransom'],ans:1},
+{q:'Antony claims his heart is in the ______ with Caesar.',opts:['forum','coffin','Senate','Capitol'],ans:1},
+{q:'The speech is written mainly in ______.',opts:['rhymed couplets','blank verse','free verse','prose only'],ans:1},
+{q:'After the speech the crowd wants to ______ Caesar.',opts:['forget','avenge','crown Brutus as','ignore'],ans:1}
+]
+};
+
+const SEQ_EVENTS={
+wings:[
+{text:'Pelayo finds the old man in the mud.',order:1},
+{text:'The neighbour woman calls him an angel.',order:2},
+{text:'He is locked in the chicken coop; people pay to see him.',order:3},
+{text:'A spider-woman sideshow draws the crowd away.',order:4},
+{text:'The couple build a mansion with the money.',order:5},
+{text:'The old man grows feathers and flies away.',order:6}
+],
+attic:[
+{text:'The officer finds Szpilman and asks him to play.',order:1},
+{text:'Szpilman plays Chopin; the officer hides him in the loft.',order:2},
+{text:'Food and an eiderdown are brought; the officer leaves Warsaw.',order:3},
+{text:'Radio announces liberation of Warsaw.',order:4},
+{text:'A woman mistakes him for a German; shots are fired.',order:5},
+{text:'Polish soldiers accept he is Polish; he walks free.',order:6}
+],
+caesar:[
+{text:'Caesar is assassinated by the conspirators.',order:1},
+{text:'Brutus justifies the murder to the citizens.',order:2},
+{text:'Antony is allowed to speak at the funeral.',order:3},
+{text:'Antony ironically praises "honourable" Brutus.',order:4},
+{text:'He recalls Caesar\'s refusals of the crown and his tears for the poor.',order:5},
+{text:'The crowd turns and seeks revenge.',order:6}
+]
+};
+
+const CHAR_QUOTES={
+wings:[
+{quote:'"He\'s an angel. He must have been coming for the child."',ans:'The neighbour woman',opts:['The neighbour woman','Elisenda','Pelayo','The doctor']},
+{quote:'Locked the old man in the chicken coop and later charged five cents.',ans:'Pelayo and Elisenda',opts:['The doctor','Pelayo and Elisenda','The child','The spider-woman']},
+{quote:'Surprised that wings seemed natural on a human body.',ans:'The doctor',opts:['The doctor','Pelayo','A pilgrim','Elisenda']}
+],
+attic:[
+{quote:'"I\'ve no intention of doing anything to you!"',ans:'The German officer (Hosenfeld)',opts:['The German officer (Hosenfeld)','The Polish lieutenant','Szpilman','A guard']},
+{quote:'"Do what you like to me. I\'m not moving from here."',ans:'Szpilman',opts:['Szpilman','The officer','A woman in the street','The lieutenant']},
+{quote:'"Don\'t shoot! I\'m Polish!"',ans:'Szpilman',opts:['Szpilman','The officer','A woman soldier','Brutus']},
+{quote:'"Yes, I am! And ashamed of it..."',ans:'The German officer',opts:['The German officer','Szpilman','The lieutenant','Antony']}
+],
+caesar:[
+{quote:'"I come to bury Caesar, not to praise him."',ans:'Mark Antony',opts:['Mark Antony','Brutus','Cassius','Octavius']},
+{quote:'"Brutus is an honourable man."',ans:'Mark Antony (ironically)',opts:['Brutus','Mark Antony (ironically)','Caesar','The crowd']},
+{quote:'Justified the assassination before Antony spoke.',ans:'Brutus',opts:['Brutus','Antony','Cassius only','The soothsayer']}
+]
+};
+
+const SYN_ANT={
+wings:[
+{prompt:'"Impede" is closest in meaning to',ans:'hinder',opts:['hinder','help','praise','heal']},
+{prompt:'Magical realism blends',ans:'the real and the fantastic',opts:['only dreams','the real and the fantastic','pure science','court records']},
+{prompt:'Antonym of "magnanimous"',ans:'mean / petty',opts:['mean / petty','generous','kind','noble']}
+],
+attic:[
+{prompt:'"Hang on" in the officer\'s words means',ans:'remain hopeful / endure',opts:['remain hopeful / endure','give up','telephone','climb']},
+{prompt:'Survivor testimony is mainly',ans:'first-person witness of real events',opts:['first-person witness of real events','invented myth','comic satire','a sonnet']},
+{prompt:'Antonym of "ashamed"',ans:'proud',opts:['proud','sorry','afraid','silent']}
+],
+caesar:[
+{prompt:'Verbal irony means',ans:'saying the opposite of what is meant',opts:['saying the opposite of what is meant','a comparison using like','exaggeration','rhyme']},
+{prompt:'"Interred" means',ans:'buried',opts:['buried','praised','crowned','freed']},
+{prompt:'A rhetorical question',ans:'does not need an answer',opts:['does not need an answer','is always funny','must be yes/no only','is a stage direction']}
+]
+};
+
+const SENT_COMP={
+wings:[
+{sent:'The old man couldn\'t get up, ______ by his enormous wings.',ans:'impeded',opts:['impeded','invited','inspired','ignored']},
+{sent:'They decided they felt ______ and planned to send him to sea.',ans:'magnanimous',opts:['magnanimous','furious','greedy','silent']},
+{sent:'He flew with the flapping of a ______ vulture.',ans:'senile',opts:['senile','young','golden','tiny']}
+],
+attic:[
+{sent:'"You must ______, do you hear?" said the officer.',ans:'hang on',opts:['hang on','give up','speak up','turn up']},
+{sent:'He played Chopin\'s ______ in C sharp minor.',ans:'Nocturne',opts:['Nocturne','Sonnet','Eulogy','March']},
+{sent:'The officer left him a German military ______.',ans:'overcoat',opts:['overcoat','piano','letter','crown']}
+],
+caesar:[
+{sent:'The good is oft ______ with their bones.',ans:'interred',opts:['interred','ignored','sung','sold']},
+{sent:'I thrice presented him a kingly ______.',ans:'crown',opts:['crown','sword','coffin','letter']},
+{sent:'Ambition should be made of ______ stuff.',ans:'sterner',opts:['sterner','softer','golden','empty']}
+]
+};
+
+function showScreen(id){playSound('click');if('speechSynthesis'in window)window.speechSynthesis.cancel();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const t=document.getElementById(id);if(t)t.classList.add('active');if(id==='modelQPScreen')renderModelQP();if(id==='unitQPScreen')renderUnitQP();if(id==='bioScreen')renderBio();if(id==='loginScreen')renderLogin();if(id==='progressScreen')renderProgress()}
+function openChoose(section){state.currentSection=section;state.lastChooseSection=section;document.getElementById('chooseTitle').innerText=SECTION_TITLES[section]||'Choose a Text';const list=document.getElementById('chooseList');list.innerHTML='';LESSONS.forEach(L=>{const d=document.createElement('div');d.className='lesson-pick';d.innerHTML=`<div class="lp-emoji">${L.emoji}</div><div><div class="lp-title">${L.title}</div><div class="lp-sub">${L.sub}</div></div>`;d.onclick=()=>selectLesson(L.id);list.appendChild(d)});showScreen('chooseScreen')}
+function selectLesson(lessonId){state.currentLesson=lessonId;state.visited[state.currentSection+'_'+lessonId]=true;if(state.currentSection==='games'){openGamesMenu(lessonId);return}renderContentFor(state.currentSection,lessonId)}
+function goBackFromContent(){if(state.lastChooseSection)openChoose(state.lastChooseSection);else showScreen('homeScreen')}
+function openGamesMenu(lessonId){const L=LESSONS.find(x=>x.id===lessonId);document.getElementById('gamesMenuTitle').innerText=`🎮 Games – ${L?L.title:''}`;document.getElementById('gamesButtons').innerHTML=`<button class="btn-menu b1" onclick="launchGame(1)">🖼️ Word Detective</button><button class="btn-menu b2" onclick="launchGame(2)">🔗 Word–Meaning Match</button><button class="btn-menu b3" onclick="launchGame(3)">🔍 Missing Letter</button><button class="btn-menu b4" onclick="launchGame(4)">🧩 Word Builder</button><button class="btn-menu b5" onclick="launchGame(5)">🎧 Listening Challenge</button><button class="btn-menu b9" onclick="launchGame(6)">🌟 Meaning Master</button><button class="btn-menu b6" onclick="launchGame(7)">📋 Sequence the Events</button><button class="btn-menu b10" onclick="launchGame(8)">🎭 Who Said / Did It?</button><button class="btn-menu b14" onclick="launchGame(9)">🔄 Device / Idea Hunt</button><button class="btn-menu b15" onclick="launchGame(10)">📝 Sentence Completer</button>`;showScreen('gamesMenuScreen')}
+
+function renderContentFor(section,lessonId){const L=LESSONS.find(x=>x.id===lessonId);document.getElementById('contentTitle').innerText=(SECTION_TITLES[section]||section)+' → '+(L?L.title:'');const body=document.getElementById('contentBody');body.innerHTML='';if(section==='read')renderRead(body,lessonId);else if(section==='learn')renderLearn(body,lessonId);else if(section==='activities')renderActivities(body,lessonId);else if(section==='quiz')renderQuiz(body,lessonId);else if(section==='vocab')renderVocab(body,lessonId);else if(section==='diary')renderDiary(body,lessonId);else if(section==='letter')renderLetter(body,lessonId);else if(section==='roleplay')renderRoleplay(body,lessonId);else if(section==='grammar')renderGrammar(body,lessonId);else if(section==='rhetoric')renderRhetoric(body,lessonId);else if(section==='wordfun')renderWordFun(body,lessonId);else if(section==='poster')renderPoster(body,lessonId);showScreen('contentScreen')}
+
+function renderRead(body,lessonId){let lines=[],qa=[],title='';if(lessonId==='wings'){lines=WINGS_STORY;qa=WINGS_QA;title='🪽 A Very Old Man with Enormous Wings'}else if(lessonId==='attic'){lines=ATTIC_STORY;qa=ATTIC_QA;title='🎹 In the Attic'}else{lines=CAESAR_LINES;qa=CAESAR_QA;title='🎭 Friends, Romans, Countrymen…'}
+body.innerHTML=`<div class="story-title-wrap"><span class="story-title">${title}</span></div><button class="read-all-btn" id="readAllBtn">🔊 Read All / Stop</button><div id="storyParas"></div><div class="activity-block" style="margin-top:18px"><div class="activity-heading">🔎 While we read / Let's rewind</div><div id="qaBox"></div></div>`;
+const paras=document.getElementById('storyParas');lines.forEach(line=>{const div=document.createElement('div');div.className='story-para';div.innerHTML=`<p>${line}</p><button class="mini-play" onclick="speakText(this.dataset.t)" data-t="${line.replace(/"/g,'&quot;')}">🔊</button>`;paras.appendChild(div)});
+const qaBox=document.getElementById('qaBox');qa.forEach((item,i)=>{const el=document.createElement('div');el.className='qa-line';el.innerHTML=`<div class="q">${i+1}. ${item[0]}</div><div class="a" id="qa${i}">${item[1]}</div><button class="reveal-btn" onclick="document.getElementById('qa${i}').classList.toggle('show')">💡 Show Answer</button>`;qaBox.appendChild(el)});
+let reading=false;document.getElementById('readAllBtn').onclick=function(){if(reading){window.speechSynthesis.cancel();reading=false;return}reading=true;let i=0;function next(){if(i>=lines.length||!reading){reading=false;return}speakText(lines[i],()=>{i++;next()})}next()}}
+
+function renderLearn(body,lessonId){const vocab=VOCAB_BY_LESSON[lessonId]||[];body.innerHTML=`<div class="cards-grid" id="learnGrid"></div>`;const grid=document.getElementById('learnGrid');vocab.forEach(item=>{const card=document.createElement('div');card.className='word-card';card.onclick=()=>{card.classList.add('playing');speakText(item.word+' . '+item.meaning.replace(/[^\w\s]/g,' '));playSound('click');setTimeout(()=>card.classList.remove('playing'),1200)};card.innerHTML=`<div class="card-emoji">${item.emoji}</div><div class="word-eng">${item.word}</div><div class="word-meaning ml">${item.meaning}</div><button class="replay-btn">🔊 Listen</button>`;grid.appendChild(card)})}
+
+function renderActivities(body,lessonId){
+if(lessonId==='wings'){
+body.innerHTML=`
+<div class="activity-block"><div class="activity-heading">1. Let's rewind (Textbook)</div>
+<div class="activity-sub">1. What is the old man's role? How does his presence affect Pelayo's family?<br>2. Mention any two traits of the old man that impress you.<br>3. What elements of the story do you consider magical? Why?<br>4. Describe the old man's first clumsy attempts at flight.<br>5. What happens to the old man's popularity in the course of time?<br>6. Who suffers the most? What does the story tell us about compassion?</div>
+<textarea class="write-box" placeholder="Write brief answers..."></textarea>
+<button class="reveal-model-btn" onclick="revealModel('wRewind',this)">💡 Show Model Points</button>
+<div class="model-answer-box" id="wRewind">1. He is a mysterious, winged stranger — first a threat, then a spectacle, then a source of wealth, finally an inconvenience. The family get rich, build a mansion, and grow used to his presence.<br>2. Patience; endurance; silent dignity despite humiliation.<br>3. Enormous wings on a human, an "angel" in a coop, expected miracles, the spider-woman — everyday poverty mixed with the impossible.<br>4. Clumsy flapping, almost knocking the shed down, then gaining altitude like a senile vulture.<br>5. Huge crowds at first; then the cheaper spider-woman steals the audience; later he is neglected.<br>6. The old man suffers most. The story shows how society exploits the weak and how small compassion is rare but necessary.</div></div>
+
+<div class="activity-block"><div class="activity-heading">2. Character traits table → sketches</div>
+<div class="activity-sub">Fill traits, then write brief character sketches of the old man, Pelayo and Elisenda.</div>
+<textarea class="write-box" placeholder="Old man: old, frail, enormous dirty wings, patient, mysterious...&#10;Pelayo: practical, fearful, later greedy...&#10;Elisenda: caring mother, shrewd, later relieved when he leaves..."></textarea>
+<button class="reveal-model-btn" onclick="revealModel('wChar',this)">💡 Show Model Sketches</button>
+<div class="model-answer-box" id="wChar"><b>Old man:</b> Physically wretched — bald, few teeth, buzzard wings stuck in mud — yet he endures insult with supernatural patience. He represents the weak and the 'other'. His final flight restores a hint of grace.<br><b>Pelayo:</b> An ordinary bailiff. Fear makes him lock the stranger with the hens; profit makes him charge tickets; comfort makes him quit his job. He is neither hero nor villain — just human.<br><b>Elisenda:</b> A loving mother who first thinks of her sick child. She is shrewd enough to monetise the miracle, fond of satin and silk, and finally sighs with relief as the angel becomes a dot on the sea.</div></div>
+
+<div class="activity-block"><div class="activity-heading">3. Imagery / Simile / Magical elements</div>
+<div class="word-bank"><span>Imagery: enormous wings; dung-heap stench; scarecrow feathers</span><span>Simile: dressed like a ragpicker; like a circus animal; flapping of a senile vulture</span><span>Magic: angel in a chicken coop; spider-woman; wings that look logically human</span></div></div>
+
+<div class="activity-block"><div class="activity-heading">4. Alternative ending</div>
+<textarea class="write-box" placeholder="Discuss and write an alternative ending..."></textarea>
+<button class="reveal-model-btn" onclick="revealModel('wEnd',this)">💡 Sample ending idea</button>
+<div class="model-answer-box" id="wEnd">Sample: The child, now grown, refuses to let the old man leave. He builds a proper room. The wings heal. Together they plant a garden. The town, ashamed, stops treating difference as a show. (Any thoughtful ending is valid.)</div></div>
+
+<div class="activity-block"><div class="activity-heading">5. Attitude of society (write-up)</div>
+<div class="activity-sub">How do Pelayo, Elisenda, the neighbour, the crowd, the doctor and the child treat the old man? Write a paragraph on society's attitude to the weak and the need for compassion.</div>
+<textarea class="write-box"></textarea>
+<button class="reveal-model-btn" onclick="revealModel('wSoc',this)">💡 Show Model</button>
+<div class="model-answer-box" id="wSoc">The neighbour names him an angel, yet no one offers dignity. Pelayo cages him; the crowd pays, pokes and stones him; even the "merciful" want a performance. The doctor is curious, not kind. Only the child later plays near him without fear. Márquez shows how wonder turns into commerce and cruelty. Compassion would have meant shelter, not a ticket window.</div></div>
+`;
+}else if(lessonId==='attic'){
+body.innerHTML=`
+<div class="activity-block"><div class="activity-heading">1. Let's rewind (Textbook)</div>
+<div class="activity-sub">1. Why does the German officer help Szpilman?<br>2. How does Szpilman maintain hope?<br>3. Why was he afraid of Polish soldiers?<br>4. How do luck, chance and kindness help him survive?<br>5. Was it risky for the officer to help? Why?<br>6. Why is the memoir 'survivor testimony'?</div>
+<textarea class="write-box"></textarea>
+<button class="reveal-model-btn" onclick="revealModel('aRewind',this)">💡 Show Model Points</button>
+<div class="model-answer-box" id="aRewind">1. Music humanises Szpilman; the officer is ashamed of Nazi crimes and chooses conscience over orders.<br>2. The promise that the war will end, the officer's visits, memory of family and of Polish Radio, and sheer will to "hang on".<br>3. He wears a German coat; in liberated Warsaw that looks like the enemy.<br>4. The loft is never searched; food arrives; liberation comes before a street battle; Polish soldiers finally listen.<br>5. Yes — aiding a Jew could mean death if discovered by his own army.<br>6. It is lived witness, not invention; it preserves names, fear, and unexpected kindness inside history.</div></div>
+
+<div class="activity-block"><div class="activity-heading">2. Wall of Hope</div>
+<div class="activity-sub">Create ideas for a display: pictures, quotes and suggestions to help end war.</div>
+<textarea class="write-box" placeholder="Quote: Choose peace, end conflict...&#10;Suggestion: Teach history so hatred is not recycled..."></textarea>
+<button class="reveal-model-btn" onclick="revealModel('aWall',this)">💡 Sample ideas</button>
+<div class="model-answer-box" id="aWall">Quotes: "If you and I have survived this inferno... it is God's will for us to live." / "Choose peace, end conflict — build a future of hope."<br>Suggestions: Remember survivors by name; support refugees; refuse hate speech; value a single act of courage like Hosenfeld's.</div></div>
+
+<div class="activity-block"><div class="activity-heading">3. Character phrases → sketches</div>
+<div class="activity-sub">Pianist: "I can't leave this place" — fear, stubborn will. Officer: "I've no intention of doing anything to you" — compassion. Write sketches highlighting trust.</div>
+<textarea class="write-box"></textarea>
+<button class="reveal-model-btn" onclick="revealModel('aChar',this)">💡 Show Model</button>
+<div class="model-answer-box" id="aChar"><b>Szpilman:</b> Exhausted, filthy, hungry, yet he still has music in his hands. He refuses to leave the ruins because he is Jewish and hunted. He offers his name as a future debt of gratitude — naive, generous, human.<br><b>Wilm Hosenfeld:</b> A German officer who is ashamed of his nation. He risks his life to hide, feed and warm a stranger. Their bond is brief, almost wordless, and morally enormous.</div></div>
+
+<div class="activity-block"><div class="activity-heading">4. Write-up: Refugees today</div>
+<div class="activity-sub">UNHCR notes tens of millions displaced by conflict, persecution and disaster. Write on problems faced by refugees of war now.</div>
+<textarea class="write-box"></textarea>
+<button class="reveal-model-btn" onclick="revealModel('aRef',this)">💡 Show Model</button>
+<div class="model-answer-box" id="aRef">Refugees flee bombs and persecution with little more than memory. They face closed borders, camps, lack of food, shelter, papers and school. Host countries argue over quotas; aid is uneven. Like Szpilman, they survive by chance and by the kindness of a few. Policy should protect dignity, family reunion and the right to begin again.</div></div>
+`;
+}else{
+body.innerHTML=`
+<div class="activity-block"><div class="activity-heading">1. Let's rewind and rejoice</div>
+<div class="activity-sub">1. Occasion of the speech? 2. Purpose? 3. How does Antony use rhetoric? 4. What does the repeated line suggest? 5. What does the speech reveal about Antony? 6. Impact on the crowd? 7. Two literary devices?</div>
+<textarea class="write-box"></textarea>
+<button class="reveal-model-btn" onclick="revealModel('cRewind',this)">💡 Show Model Points</button>
+<div class="model-answer-box" id="cRewind">1. Caesar's funeral after Brutus has won the crowd.<br>2. Seeming tribute; real aim — to invert public opinion.<br>3. Irony, rhetorical questions, facts (ransoms, tears, refused crown), pathos, pause.<br>4. Each repetition makes "honourable" sound hollow.<br>5. Loyal, cunning, a master of the mob, grieving and political at once.<br>6. The crowd turns from Brutus to vengeance.<br>7. Verbal irony; rhetorical question; repetition; metaphor.</div></div>
+
+<div class="activity-block"><div class="activity-heading">2. Verbal irony</div>
+<div class="activity-sub">Image of rain captioned "What a beautiful day!" is a mismatch — like "Brutus is an honourable man." Antony says the opposite of what he wants the crowd to conclude.</div>
+<textarea class="write-box" placeholder="Explain the irony in your own words..."></textarea>
+<button class="reveal-model-btn" onclick="revealModel('cIrony',this)">💡 Show Model</button>
+<div class="model-answer-box" id="cIrony">Antony never calls Brutus a traitor in the first movement of the speech. He praises him until praise becomes accusation. The crowd, not Antony, speaks the verdict. That is verbal irony used as political art.</div></div>
+
+<div class="activity-block"><div class="activity-heading">3. Poetic devices table</div>
+<table class="lit-table"><tr><th>Device</th><th>Example from the speech</th><th>Function</th></tr>
+<tr><td>Repetition</td><td>Brutus is an honourable man</td><td>Emphasise; turn meaning around</td></tr>
+<tr><td>Metaphor</td><td>My heart is in the coffin there with Caesar</td><td>Pathos; grief made physical</td></tr>
+<tr><td>Alliteration</td><td>faithful and just; brutish beasts</td><td>Sound that sticks in the ear</td></tr>
+<tr><td>Irony</td><td>honourable man</td><td>Opposite of literal praise</td></tr>
+<tr><td>Hyperbole</td><td>judgement fled to brutish beasts</td><td>Shock the crowd</td></tr>
+<tr><td>Rhetorical question</td><td>Did this in Caesar seem ambitious?</td><td>Force a silent "No"</td></tr>
+</table>
+<textarea class="write-box" placeholder="Write an appreciation of the speech..."></textarea>
+<button class="reveal-model-btn" onclick="revealModel('cApp',this)">💡 Appreciation points</button>
+<div class="model-answer-box" id="cApp">Antony opens with humility ("not to praise him") so the crowd lowers its guard. He grants Brutus the word "honourable" and then piles facts that do not fit ambition: filled coffers, tears for the poor, a crown refused three times. Questions do the arguing for him. The pause — heart in the coffin — is theatre and feeling together. Rhetoric here is not decoration; it is power that moves a city from reason to riot.</div></div>
+`;
+}
+}
+
+function renderQuiz(body,lessonId){const quiz=QUIZ_BY_LESSON[lessonId]||[];state.quizSubmitted=false;body.innerHTML=`<div id="quizScoreBox" style="display:none" class="quiz-score-box"></div><div id="quizContainer"></div><div style="text-align:center"><button class="submit-quiz-btn" onclick="submitQuiz('${lessonId}')">✅ Submit Answers</button></div>`;const c=document.getElementById('quizContainer');quiz.forEach((item,qi)=>{const qd=document.createElement('div');qd.className='quiz-q';qd.innerHTML=`<div class="qtext">${qi+1}. ${item.q}</div><div class="quiz-opts" id="qopts${qi}"></div>`;c.appendChild(qd);const od=qd.querySelector('#qopts'+qi);item.opts.forEach((opt,oi)=>{const b=document.createElement('div');b.className='quiz-opt';b.innerText=opt;b.dataset.qi=qi;b.dataset.oi=oi;b.onclick=()=>{if(state.quizSubmitted)return;document.querySelectorAll('#qopts'+qi+' .quiz-opt').forEach(e=>e.classList.remove('picked'));b.classList.add('picked');playSound('click')};od.appendChild(b)})})}
+function submitQuiz(lessonId){if(state.quizSubmitted)return;state.quizSubmitted=true;const quiz=QUIZ_BY_LESSON[lessonId]||[];let score=0;quiz.forEach((item,qi)=>{const opts=document.querySelectorAll('#qopts'+qi+' .quiz-opt');const picked=document.querySelector('#qopts'+qi+' .picked');if(picked&&parseInt(picked.dataset.oi)===item.ans)score++;opts.forEach(o=>{if(parseInt(o.dataset.oi)===item.ans)o.classList.add('correct-ans');else if(o.classList.contains('picked'))o.classList.add('wrong-ans')})});state.score+=score*10;state.stars+=(score>=Math.ceil(quiz.length*.8)?2:1);updateStatsUI();const box=document.getElementById('quizScoreBox');box.style.display='block';box.innerHTML=`Your Score: ${score} / ${quiz.length}  ${score>=Math.ceil(quiz.length*.8)?'Excellent!':score>=Math.ceil(quiz.length*.5)?'Good job!':'Keep practising!'}`;playSound(score>=Math.ceil(quiz.length*.8)?'fanfare':'correct')}
+
+function renderVocab(body,lessonId){const vocab=VOCAB_BY_LESSON[lessonId]||[];body.innerHTML=`<table class="vocab-table"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>${vocab.map(v=>`<tr><td><span class="vocab-emoji">${v.emoji}</span> <b>${v.word}</b></td><td class="ml">${v.meaning}</td></tr>`).join('')}</tbody></table>`}
+
+function renderDiary(body,lessonId){
+if(lessonId==='wings'){body.innerHTML=`<div class="activity-heading">📔 Pelayo's diary</div><div class="activity-sub">Textbook: With the arrival of the old man, Pelayo's life changes. Write the likely diary entry.</div><div class="diary-page"><div style="font-weight:800;color:#1B5E20;margin-bottom:8px">Dear Diary,</div><textarea class="write-box" style="min-height:150px" placeholder="Today I found a man with wings in the mud..."></textarea></div><button class="reveal-model-btn" onclick="revealModel('d1',this)">💡 Show Model</button><div class="model-answer-box" id="d1">Dear Diary,<br>Today I found a very old man with enormous dirty wings lying in our courtyard. Elisenda and I were terrified. The neighbour says he is an angel who came for our sick child. I locked him in the chicken coop. By evening the fever left the child. Crowds are already gathering. I do not know if we have been blessed or cursed.<br>— Pelayo</div>`}
+else if(lessonId==='attic'){body.innerHTML=`<div class="activity-heading">🎙️ Podcast script (Textbook)</div><div class="activity-sub">After the war Szpilman is back at Polish Radio. You are a podcaster. Prepare a radio-podcast script from the 12 December farewell.</div><div class="diary-page"><textarea class="write-box" style="min-height:160px" placeholder="Host: Tonight we welcome Władysław Szpilman..."></textarea></div><button class="reveal-model-btn" onclick="revealModel('d2',this)">💡 Show Model</button><div class="model-answer-box" id="d2"><b>Host:</b> Tonight, the pianist who played Chopin in a ruined city.<br><b>Szpilman:</b> He never asked my name at first. He only said, play something. My hands were filthy. After the Nocturne he could have arrested me. Instead he found the loft and brought bread and jam.<br><b>Host:</b> And on 12 December?<br><b>Szpilman:</b> He brought an eiderdown and said the war would end. I gave him my name — Szpilman, Polish Radio — in case I could ever help him. I never saw him again. Kindness can wear an enemy uniform.</div>`}
+else{body.innerHTML=`<div class="activity-heading">📔 A citizen's diary after the funeral speech</div><div class="diary-page"><textarea class="write-box" style="min-height:140px" placeholder="We came to bless Brutus. We left shouting for Caesar..."></textarea></div><button class="reveal-model-btn" onclick="revealModel('d3',this)">💡 Show Model</button><div class="model-answer-box" id="d3">Dear Diary,<br>This morning I believed Brutus. By afternoon Antony had only repeated "honourable man" and I felt like a fool. He showed us the refused crown and Caesar's tears. My heart, like his, seemed to lie in that coffin. Rome will not sleep tonight.<br>— A citizen</div>`}
+}
+
+function renderLetter(body,lessonId){
+if(lessonId==='wings'){body.innerHTML=`<div class="activity-heading">✉️ Letter to the Editor (Textbook model)</div><div class="letter-page">
+<div>The Editor<br>(Name of the newspaper)<br>(Place)</div>
+<div style="margin:8px 0">Sir,</div>
+<textarea class="write-box" style="min-height:140px" placeholder="I am writing to express my deep concern..."></textarea>
+<div style="text-align:right">Sincerely,<br>Sd/- (Name)</div></div>
+<button class="reveal-model-btn" onclick="revealModel('l1',this)">💡 Show Textbook-style letter</button>
+<div class="model-answer-box" id="l1">Sir,<br>I write to express deep concern over the harsh treatment of the very old man with enormous wings. He is locked in a chicken coop, ridiculed and exploited for five cents. This is a shameful reflection on our lack of compassion. Kindly cover the story so that community leaders ensure his safety and dignity.<br>Sincerely,</div>
+<div class="activity-heading" style="margin-top:16px">📰 News report</div>
+<div class="activity-sub">The editor sends a reporter. Prepare the likely news report (headline, byline, place, lead, body).</div>
+<textarea class="write-box" placeholder="ANGEL IN A CHICKEN COOP? Crowds flock..."></textarea>
+<button class="reveal-model-btn" onclick="revealModel('l1n',this)">💡 Show Model report</button>
+<div class="model-answer-box" id="l1n"><b>CAGED 'ANGEL' DRAWS CROWDS — AND CRUELTY</b><br>Staff Reporter | Coastal Town<br>A very old man with enormous wings, found in a courtyard after the rains, is being exhibited for five cents in a chicken coop. Pilgrims and invalids wait beyond the horizon. Neighbours call him an angel; visitors throw food and stones. Local voices have begun to ask whether wonder has become a marketplace.</div>`}
+else if(lessonId==='attic'){body.innerHTML=`<div class="activity-heading">✉️ Letter from the ghetto (inspired by E. Moshe to Ola)</div>
+<div class="activity-sub">Textbook prints a father's wartime letter. Write a short letter from a parent in a war zone to a child, or a reply from Ola.</div>
+<div class="letter-page"><textarea class="write-box" style="min-height:150px" placeholder="My darling..."></textarea></div>
+<button class="reveal-model-btn" onclick="revealModel('l2',this)">💡 Show Model</button>
+<div class="model-answer-box" id="l2">My darling,<br>I am holding fast. What will be afterwards — God only knows. Do not be sorry. Look after your mother and sisters. I have not lost hope that I will return. If you ever get a chance to escape, remember that hope needs courage — and sometimes a little bread.<br>Your father</div>`}
+else{body.innerHTML=`<div class="activity-heading">✉️ A Roman citizen writes after the speech</div>
+<div class="letter-page"><textarea class="write-box" style="min-height:130px" placeholder="Friends, I no longer trust the men who called themselves honourable..."></textarea></div>
+<button class="reveal-model-btn" onclick="revealModel('l3',this)">💡 Show Model</button>
+<div class="model-answer-box" id="l3">Friends,<br>We lent Antony our ears and he returned our judgement to us changed. Brutus spoke of ambition; Antony showed a crown refused three times. If words can turn a city in an hour, we must learn to listen twice.<br>— A citizen of Rome</div>`}
+}
+
+function renderRoleplay(body,lessonId){
+if(lessonId==='wings'){body.innerHTML=`<div class="activity-heading">🎭 Skit: Old-age home (Textbook conversation) + values</div>
+<div class="activity-sub">Ritu the caregiver and Ms Sudha. Extend into a short class skit on empathy for the elderly.</div>
+<div class="script-line"><b>Ritu:</b> Good morning, Sudha auntie! How are you today?</div>
+<div class="script-line"><b>Ms Sudha:</b> (sighs) Just another day without my family.</div>
+<div class="script-line"><b>Ritu:</b> I know it's hard. Can you tell me what's on your mind?</div>
+<div class="script-line"><b>Ms Sudha:</b> They brought me here and left. I sacrificed my life for my kids.</div>
+<div class="script-line"><b>Ritu:</b> You are loved and valued here. Consider us your new family. We are here to listen, not only to work.</div>
+<div class="activity-sub" style="margin-top:10px">Add two more lines of your own in the box.</div>
+<textarea class="write-box" placeholder="Ms Sudha: ...&#10;Ritu: ..."></textarea>`}
+else if(lessonId==='attic'){body.innerHTML=`<div class="activity-heading">🎭 Officer and pianist</div>
+<div class="script-line"><b>Officer:</b> You should hide in the loft. You must hang on, do you hear?</div>
+<div class="script-line"><b>Pianist:</b> Why are you so kind to me?</div>
+<div class="script-line"><b>Officer:</b> I feel I ought to have helped more people.</div>
+<div class="script-line"><b>Pianist:</b> Remember my name: Szpilman, Polish Radio.</div>
+<div class="activity-sub">Perform with pauses. The loft is dark; keep voices low.</div>`}
+else{body.innerHTML=`<div class="activity-heading">🎭 Speech choir — Friends, Romans, countrymen</div>
+<div class="activity-sub">Textbook: gestures + vocalisation. Split lines among a chorus and a solo Antony. Add a low drum on "honourable man".</div>
+<div class="script-line"><b>All:</b> Friends, Romans, countrymen, lend me your ears;</div>
+<div class="script-line"><b>Antony:</b> I come to bury Caesar, not to praise him.</div>
+<div class="script-line"><b>Half chorus:</b> The evil that men do lives after them;</div>
+<div class="script-line"><b>Other half:</b> The good is oft interred with their bones;</div>
+<div class="script-line"><b>All (soft, then harder each time):</b> And Brutus is an honourable man.</div>
+<div class="activity-sub">Watch a performance of "I Have a Dream" and note gestures, face and voice; then perform Antony.</div>`}
+}
+
+function renderGrammar(body,lessonId){
+body.innerHTML=`
+<div class="activity-block"><div class="activity-heading">Modals: should / must / ought to / can / may</div>
+<div class="activity-sub">Officer: "You <b>should</b> hide in the loft." / "You <b>must</b> hang on." Should = advice. Must = strong necessity.</div>
+<div id="modFill"></div>
+<button class="check-btn" onclick="genericCheck('mod-sel','modResult')">✅ Check</button>
+<div class="result-msg" id="modResult"></div>
+<button class="reveal-model-btn" onclick="revealModel('modNote',this)">💡 Functions reminder</button>
+<div class="model-answer-box" id="modNote">Advice: should / ought to. Necessity: must. Possibility: may / might. Ability: can / could. Intention: will. Permission: may / could.</div></div>
+<div class="activity-block"><div class="activity-heading">Phrasal verbs with <i>up</i></div>
+<div class="activity-sub">Match and complete. (bring up, speak up, give up, call up, turn up, look up, set up, make up)</div>
+<div id="phrFill"></div>
+<button class="check-btn" onclick="genericCheck('phr-sel','phrResult')">✅ Check</button>
+<div class="result-msg" id="phrResult"></div></div>
+<div class="activity-block"><div class="activity-heading">Adjectives of quality → adverbs of manner</div>
+<div class="activity-sub">unfortunate invalids · captive angel · senile vulture · supernatural virtue · iridescent silk</div>
+<div id="advFill"></div>
+<button class="check-btn" onclick="genericCheck('adv-sel','advResult')">✅ Check</button>
+<div class="result-msg" id="advResult"></div></div>
+<div class="activity-block"><div class="activity-heading">Signposting / linkers</div>
+<div class="activity-sub">then, next, meanwhile, following this, consequently, finally — they make Passage B clearer than Passage A.</div>
+<div id="linkFill"></div>
+<button class="check-btn" onclick="genericCheck('link-sel','linkResult')">✅ Check</button>
+<div class="result-msg" id="linkResult"></div></div>
+`;
+const mods=[
+{before:'Pelayo: We ',ans:'should',after:' try to help the old man.',opts:['should','might']},
+{before:'Elisenda: ',ans:'Will',after:' you help me clean his wings?',opts:['Will','May']},
+{before:'We ',ans:'ought to',after:' be careful.',opts:['ought to','can']},
+{before:'We ',ans:'must',after:' not hurt the old man.',opts:['must','could']},
+{before:'He ',ans:"can't",after:' fly yet. He must wait till he heals.',opts:["can't","shouldn't"]}
+];
+const mDiv=document.getElementById('modFill');mods.forEach(p=>{const row=document.createElement('div');row.className='activity-line';row.innerHTML=`${p.before}<select class="fillbox mod-sel" data-ans="${p.ans}"><option value="">--</option>${p.opts.map(o=>'<option value="'+o+'">'+o+'</option>').join('')}</select>${p.after}`;mDiv.appendChild(row)});
+const phrs=[
+{before:'A large number of onlookers ',ans:'turned up',after:' at Pelayo\'s house.',opts:['turned up','gave up','got up']},
+{before:'They ',ans:'made up',after:' stories about him.',opts:['made up','set up','gave up']},
+{before:'They tried to make the man ',ans:'get up',after:'.',opts:['get up','give up','look up']},
+{before:'As he showed no interest, they ',ans:'gave up',after:' the idea.',opts:['gave up','set up','turned up']},
+{before:'Pelayo ',ans:'set up',after:' a rabbit warren.',opts:['set up','spoke up','called up']}
+];
+const pDiv=document.getElementById('phrFill');phrs.forEach(p=>{const row=document.createElement('div');row.className='activity-line';row.innerHTML=`${p.before}<select class="fillbox phr-sel" data-ans="${p.ans}"><option value="">--</option>${p.opts.map(o=>'<option value="'+o+'">'+o+'</option>').join('')}</select>${p.after}`;pDiv.appendChild(row)});
+const advs=[
+{before:'He could ',ans:'scarcely',after:' eat.',opts:['scarce','scarcely']},
+{before:'Pelayo ',ans:'gently',after:' threw a blanket over him.',opts:['gentle','gently']},
+{before:'He had an ',ans:'extremely',after:' high temperature.',opts:['extreme','extremely']},
+{before:'He ',ans:'miraculously',after:' survived.',opts:['miraculous','miraculously']}
+];
+const aDiv=document.getElementById('advFill');advs.forEach(p=>{const row=document.createElement('div');row.className='activity-line';row.innerHTML=`${p.before}<select class="fillbox adv-sel" data-ans="${p.ans}"><option value="">--</option>${p.opts.map(o=>'<option value="'+o+'">'+o+'</option>').join('')}</select>${p.after}`;aDiv.appendChild(row)});
+const links=[
+{before:'Pelayo dragged the old man away and ',ans:'then',after:' locked him in the coop.',opts:['then','also','soon']},
+{before:'Elisenda was burdened with work ',ans:'following',after:' the arrival of the crowd.',opts:['following','afterwards','additionally']},
+{before:'',ans:'Finally',after:' the old man was just an imaginary dot on the horizon.',opts:['Finally','However','Therefore']}
+];
+const lDiv=document.getElementById('linkFill');links.forEach(p=>{const row=document.createElement('div');row.className='activity-line';row.innerHTML=`${p.before}<select class="fillbox link-sel" data-ans="${p.ans}"><option value="">--</option>${p.opts.map(o=>'<option value="'+o+'">'+o+'</option>').join('')}</select> ${p.after}`;lDiv.appendChild(row)});
+}
+
+function renderRhetoric(body,lessonId){
+body.innerHTML=`
+<div class="activity-block"><div class="activity-heading">Identify the device</div>
+<div id="devFill"></div>
+<button class="check-btn" onclick="genericCheck('dev-sel','devResult')">✅ Check</button>
+<div class="result-msg" id="devResult"></div></div>
+<div class="activity-block"><div class="activity-heading">Blank verse</div>
+<div class="activity-sub">Most of Shakespeare's lines are unrhymed but metrical (iambic pentameter) — blank verse. Antony's oration uses it to sound both natural and stately.</div></div>
+<div class="activity-block"><div class="activity-heading">Magical realism (Wings)</div>
+<div class="activity-sub">The real world with an undercurrent of magic. Márquez, Rushdie, Angela Carter. An angel in mud is treated like a neighbour's problem — that blur is the genre.</div>
+<textarea class="write-box" placeholder="Name two magical details that still feel ordinary..."></textarea>
+<button class="reveal-model-btn" onclick="revealModel('magR',this)">💡 Show Model</button>
+<div class="model-answer-box" id="magR">Wings that look medically "logical"; an angel who eats eggplant mush; miracles expected by invalids that never quite arrive. The magic is dirty, tired and local.</div></div>
+`;
+const devs=[
+{before:'"Brutus is an honourable man" — device: ',ans:'irony',after:'',opts:['irony','simile','pun']},
+{before:'"Did this in Caesar seem ambitious?" — device: ',ans:'rhetorical question',after:'',opts:['rhetorical question','alliteration','hyperbole']},
+{before:'"My heart is in the coffin" — device: ',ans:'metaphor',after:'',opts:['metaphor','irony','rhyme']},
+{before:'"brutish beasts" — device: ',ans:'alliteration',after:'',opts:['alliteration','irony','blank verse']},
+{before:'An old man with enormous wings in a courtyard — genre hint: ',ans:'magical realism',after:'',opts:['magical realism','documentary','sonnet']}
+];
+const d=document.getElementById('devFill');devs.forEach(p=>{const row=document.createElement('div');row.className='activity-line';row.innerHTML=`${p.before}<select class="fillbox dev-sel" data-ans="${p.ans}"><option value="">--</option>${p.opts.map(o=>'<option value="'+o+'">'+o+'</option>').join('')}</select>${p.after}`;d.appendChild(row)});
+}
+
+function renderWordFun(body,lessonId){
+body.innerHTML=`
+<div class="activity-block"><div class="activity-heading">Idioms (Textbook)</div>
+<div class="activity-sub"><b>Rack one's brains</b> = make a great effort to think of something. Visualise and use: hold your tongue · spill the beans · a piece of cake · the icing on the cake.</div>
+<div id="idiFill"></div>
+<button class="check-btn" onclick="genericCheck('idi-sel','idiResult')">✅ Check</button>
+<div class="result-msg" id="idiResult"></div>
+<div class="activity-sub" style="margin-top:10px">Idiom Pictionary template: Illustration + Idiom + Definition + Sentence.</div>
+<textarea class="write-box" placeholder="Idiom: spill the beans&#10;Definition: reveal a secret&#10;Sentence: Don't spill the beans about the surprise test."></textarea></div>
+<div class="activity-block"><div class="activity-heading">Opposite / precise word</div>
+<div id="oppMatch"></div>
+<button class="check-btn" onclick="genericCheck('opp-sel','oppResult')">✅ Check</button>
+<div class="result-msg" id="oppResult"></div></div>
+`;
+const idis=[
+{before:'I had long been ',ans:"racking my brains",after:' for a way to thank him.',opts:["racking my brains",'holding my tongue','spilling the beans']},
+{before:'If you cannot be kind, at least ',ans:'hold your tongue',after:'.',opts:['hold your tongue','spill the beans','eat a piece of cake']},
+{before:'Guessing that phrasal verb was ',ans:'a piece of cake',after:'.',opts:['a piece of cake','the inferno','a ghetto']}
+];
+const iDiv=document.getElementById('idiFill');idis.forEach(p=>{const row=document.createElement('div');row.className='activity-line';row.innerHTML=`${p.before}<select class="fillbox idi-sel" data-ans="${p.ans}"><option value="">--</option>${p.opts.map(o=>'<option value="'+o+'">'+o+'</option>').join('')}</select>${p.after}`;iDiv.appendChild(row)});
+const opposites=[{word:'protect / help the vulnerable',ans:'exploit',opts:['exploit','shelter','honour']},{word:'hope',ans:'despair',opts:['despair','patience','faith']},{word:'honourable (literal)',ans:'treacherous',opts:['treacherous','loyal','kind']},{word:'liberty',ans:'captivity',opts:['captivity','speech','music']}];
+const oDiv=document.getElementById('oppMatch');opposites.forEach(o=>{const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:10px;padding:8px 12px;margin-bottom:8px;flex-wrap:wrap';row.innerHTML=`<span style="flex:1;min-width:150px;font-weight:700">${o.word}</span> opposite-ish <select class="fillbox opp-sel" data-ans="${o.ans}"><option value="">Choose</option>${o.opts.map(x=>'<option value="'+x+'">'+x+'</option>').join('')}</select>`;oDiv.appendChild(row)});
+}
+
+function renderPoster(body,lessonId){
+if(lessonId==='attic'){body.innerHTML=`<div class="activity-heading">🪧 Anti-war poster exhibition</div>
+<div class="poster-box"><div style="font-size:1.2rem;font-weight:800;color:#1B5E20;margin-bottom:8px">🕊️ CHOOSE PEACE · END CONFLICT</div>
+<textarea class="write-box" style="min-height:110px;background:#fff" placeholder="Write slogan + 3 lines..."></textarea></div>
+<button class="reveal-model-btn" onclick="revealModel('p1',this)">💡 Show Sample</button>
+<div class="model-answer-box" id="p1">🕊️ WAR ENDS WHERE KINDNESS BEGINS 🕊️<br>Half a million names vanished with a ghetto. One officer brought bread. If infernos are made by many, peace is also made by many — starting with us.</div>`}
+else if(lessonId==='wings'){body.innerHTML=`<div class="activity-heading">🪧 Caption + compassion poster</div>
+<div class="activity-sub">Textbook captions: Believe in the impossible · Passport to adventure · Mindful moments. Write captions and a placard: treat the different with dignity.</div>
+<div class="poster-box"><textarea class="write-box" style="min-height:110px;background:#fff" placeholder="Caption for clasped hands: ..."></textarea></div>
+<button class="reveal-model-btn" onclick="revealModel('p2',this)">💡 Samples</button>
+<div class="model-answer-box" id="p2">Clasped hands: "Compassion has no ticket price."<br>Placard: AN ANGEL IN A COOP IS STILL A PERSON. Do not cage what you do not understand.</div>`}
+else{body.innerHTML=`<div class="activity-heading">🪧 Values Fair (Textbook group project)</div>
+<div class="activity-sub">World Values Day — 17 October. Stalls: Kindness, Friendship, Tolerance, Gratitude. Values as characters in a skit.</div>
+<div class="poster-box"><textarea class="write-box" style="min-height:110px;background:#fff" placeholder="Stall idea + one-line value pledge..."></textarea></div>
+<button class="reveal-model-btn" onclick="revealModel('p3',this)">💡 Sample skit beat</button>
+<div class="model-answer-box" id="p3"><b>Kindness:</b> I wore an enemy coat and still carried bread.<br><b>Gratitude:</b> I gave you my name in case the world turned.<br><b>Tolerance:</b> I will not lock difference in a coop.<br><b>All:</b> Values are not slogans. They are choices under pressure.</div>`}
+}
+
+function renderModelQP(){document.getElementById('modelQPContainer').innerHTML=`
+<div style="text-align:center;margin-bottom:16px"><h2 style="color:#1B5E20;font-size:1.35rem">Model Question Paper</h2>
+<div class="ml">യൂണിറ്റ് 1 • Trials and Triumphs (All 3 texts)</div>
+<div style="font-size:.92rem;color:#555;margin-top:6px">Max Marks: 30 | Time: 45 minutes</div></div>
+<div class="qp-section"><div class="qp-heading">I. Choose the correct answer – 6 × 1 = 6</div>
+<div class="qp-q"><span class="qnum">1.</span> The old man could not rise because he was impeded by ______.<br>(a) chains (b) enormous wings (c) soldiers (d) fever</div>
+<div class="qp-q"><span class="qnum">2.</span> Pelayo locked the visitor in the ______.<br>(a) church (b) mansion (c) chicken coop (d) loft</div>
+<div class="qp-q"><span class="qnum">3.</span> Szpilman played Chopin's ______.<br>(a) Waltz (b) Nocturne in C sharp minor (c) March (d) Requiem</div>
+<div class="qp-q"><span class="qnum">4.</span> The German officer was ______ of his nation's crimes.<br>(a) proud (b) unaware (c) ashamed (d) amused</div>
+<div class="qp-q"><span class="qnum">5.</span> "Brutus is an honourable man" is chiefly ______.<br>(a) a simile (b) verbal irony (c) a stage direction (d) a hymn</div>
+<div class="qp-q"><span class="qnum">6.</span> Antony says he comes to ______ Caesar.<br>(a) crown (b) bury (c) elect (d) exile</div></div>
+<div class="qp-section"><div class="qp-heading">II. True or False – 4 × 1 = 4</div>
+<div class="qp-q"><span class="qnum">7.</span> Magical realism mixes ordinary life with the fantastic. ( )</div>
+<div class="qp-q"><span class="qnum">8.</span> Szpilman's hiding place in the loft was searched every day. ( )</div>
+<div class="qp-q"><span class="qnum">9.</span> Caesar accepted the crown the first time it was offered. ( )</div>
+<div class="qp-q"><span class="qnum">10.</span> Elisenda is relieved when the old man finally flies away. ( )</div></div>
+<div class="qp-section"><div class="qp-heading">III. Fill in the blanks – 4 × 1 = 4</div>
+<div class="qp-q"><span class="qnum">11.</span> The couple charged ______ cents to see the angel.</div>
+<div class="qp-q"><span class="qnum">12.</span> "You must ______ on, do you hear?" said the officer.</div>
+<div class="qp-q"><span class="qnum">13.</span> The good is oft ______ with their bones.</div>
+<div class="qp-q"><span class="qnum">14.</span> Antony presented Caesar a kingly crown on the ______.</div></div>
+<div class="qp-section"><div class="qp-heading">IV. Answer briefly – 4 × 2 = 8</div>
+<div class="qp-q"><span class="qnum">15.</span> Why do people treat the old man like a circus animal?</div>
+<div class="qp-q"><span class="qnum">16.</span> How does the German officer help Szpilman?</div>
+<div class="qp-q"><span class="qnum">17.</span> What is the purpose of Antony's funeral speech?</div>
+<div class="qp-q"><span class="qnum">18.</span> What does "survivor testimony" add to history?</div></div>
+<div class="qp-section"><div class="qp-heading">V. Answer in detail – 2 × 4 = 8</div>
+<div class="qp-q"><span class="qnum">19.</span> How does Márquez use the winged old man to comment on compassion and society?</div>
+<div class="qp-q"><span class="qnum">20.</span> Show how Antony's rhetoric turns the Roman crowd. (irony, questions, facts)</div></div>
+<button class="reveal-model-btn" style="width:100%;margin-top:10px" onclick="revealModel('qpAnswers',this)">💡 Show Answer Key</button>
+<div class="model-answer-box" id="qpAnswers">1. (b) 2. (c) 3. (b) 4. (c) 5. (b) 6. (b)<br>7. True 8. False 9. False 10. True<br>11. five 12. hang 13. interred 14. Lupercal<br>15–20. Open answers based on the texts (see Activities / Read sections).</div>`}
+
+function renderBio(){document.getElementById('bioContainer').innerHTML=`
+<div class="bio-photo">✍️</div>
+<div class="activity-heading" style="text-align:center">Gabriel García Márquez</div>
+<div class="bio-card"><div class="bio-row"><span class="bio-label">Years</span><span>1927–2014 · Colombia</span></div>
+<div class="bio-row"><span class="bio-label">Prize</span><span>Nobel Prize in Literature, 1982</span></div>
+<div class="bio-row"><span class="bio-label">Works</span><span>One Hundred Years of Solitude; Love in the Time of Cholera; No One Writes to the Colonel</span></div>
+<div class="bio-row"><span class="bio-label">Style</span><span>Magical realism</span></div></div>
+<div class="activity-heading" style="text-align:center;margin-top:14px">Władysław Szpilman</div>
+<div class="bio-card"><div class="bio-row"><span class="bio-label">Years</span><span>1911–2000 · Polish pianist &amp; composer</span></div>
+<div class="bio-row"><span class="bio-label">Memoir</span><span>The Pianist (1946); film by Roman Polanski, 2002</span></div>
+<div class="bio-row"><span class="bio-label">Note</span><span>Wilm Hosenfeld, who saved him, died in a Soviet prison in 1952</span></div></div>
+<div class="activity-heading" style="text-align:center;margin-top:14px">William Shakespeare</div>
+<div class="bio-card"><div class="bio-row"><span class="bio-label">Years</span><span>1564–1616 · Stratford-upon-Avon</span></div>
+<div class="bio-row"><span class="bio-label">Known as</span><span>Bard of Avon; 38 plays, 154 sonnets</span></div>
+<div class="bio-row"><span class="bio-label">Tragedies</span><span>Hamlet, Othello, King Lear, Macbeth</span></div>
+<div class="bio-row"><span class="bio-label">This extract</span><span>Julius Caesar — Mark Antony's funeral oration</span></div></div>`}
+
+function renderLogin(){document.getElementById('loginContainer').innerHTML=`
+<div class="story-title-wrap"><span class="story-title">🌅 Let's log in</span></div>
+<div class="quote-banner">"There is no sun without shadow... it is essential to know the night." — Albert Camus</div>
+<div class="activity-block"><div class="activity-heading">Discuss</div>
+<div class="activity-sub">What do 'sun' and 'shadow' mean here? What does the 'night' represent? How are good times and bad times related?</div>
+<textarea class="write-box" placeholder="Sun = hope / clarity; shadow = suffering that gives hope its meaning..."></textarea>
+<button class="reveal-model-btn" onclick="revealModel('log1',this)">💡 Talking points</button>
+<div class="model-answer-box" id="log1">Camus suggests that joy is understood only against pain. Night is crisis, war, humiliation — the 'trials' of this unit. Triumphs (the child's recovery, liberation, a speech that topples tyrants' excuses) do not erase the night; they are visible because of it.</div></div>
+<div class="activity-block"><div class="activity-heading">Unit theme</div>
+<div class="activity-sub">Kindness and empathy spread light in dark times. Society isolates those who appear different. Small acts of compassion change lives — an officer's bread, a refused stone, a speech that asks us to mourn.</div>
+<div class="note-box">Texts: short story (magical realism) · survivor testimony · dramatic speech. Values: compassion, dignity, courage, peace.</div></div>
+<div class="activity-block"><div class="activity-heading">The Scream — Edvard Munch</div>
+<div class="activity-sub">What do you see? What do you feel? Fear, anxiety or despair? If the figure spoke, what would he say?</div>
+<textarea class="write-box"></textarea>
+<button class="reveal-model-btn" onclick="revealModel('scream',this)">💡 Talking points</button>
+<div class="model-answer-box" id="scream">A figure on a bridge under a blood-red sky; the scream seems to come from the world as much as from the mouth. It pairs with war attics and caged angels: inner terror given a public face.</div></div>`}
+
+function renderProgress(){const done=Object.keys(state.visited).length;const pct=Math.min(100,Math.round(done*4.5));document.getElementById('progressContainer').innerHTML=`<div class="activity-heading" style="text-align:center">📊 My Progress</div><div class="progress-big-bar"><div class="progress-big-fill" style="width:${pct}%">${pct}%</div></div><div class="activity-sub">You have opened ${done} section(s). Work through all three texts: Wings · Attic · Caesar.</div><div class="activity-sub ml">മൂന്ന് പാഠങ്ങളും പൂർത്തിയാക്കുക — കഥ, സാക്ഷ്യം, പ്രസംഗം.</div>`}
+
+function getCurrentVocab(){return VOCAB_BY_LESSON[state.currentLesson]||VOCAB_BY_LESSON.wings}
+function launchGame(n){state.activeGame=n;state.currentGameIndex=0;state.gameQueue=[...getCurrentVocab()].sort(()=>Math.random()-.5);if(n===7){showScreen('game7Screen');renderGame7();return}if(n===8){showScreen('game8Screen');renderGame8();return}if(n===9){showScreen('game9Screen');renderGame9();return}if(n===10){showScreen('game10Screen');renderGame10();return}renderCurrentGame()}
+function nextQuestion(){state.currentGameIndex++;if(state.currentGameIndex>=5||state.currentGameIndex>=state.gameQueue.length){state.stars+=1;updateStatsUI();showRewardModal()}else renderCurrentGame()}
+function renderCurrentGame(){if(state.activeGame===1)renderGame1();else if(state.activeGame===2)renderGame2();else if(state.activeGame===3)renderGame3();else if(state.activeGame===4)renderGame4();else if(state.activeGame===5)renderGame5();else if(state.activeGame===6)renderGame6()}
+function handleAnswer(isCorrect,el){if(isCorrect){state.score+=10;playSound('correct');if(el)el.classList.add('correct');updateStatsUI();setTimeout(nextQuestion,900)}else{playSound('wrong');if(el)el.classList.add('wrong');state.lives--;updateStatsUI();if(state.lives<=0){setTimeout(()=>{alert('Challenge over. Try again.');showScreen('homeScreen');state.lives=5;updateStatsUI()},500)}}}
+function renderGame1(){showScreen('game1Screen');const vocab=getCurrentVocab();const item=state.gameQueue[state.currentGameIndex]||vocab[0];document.getElementById('g1ImgBox').innerHTML=item.emoji;const options=[item.word];while(options.length<4){const r=vocab[Math.floor(Math.random()*vocab.length)].word;if(!options.includes(r))options.push(r)}options.sort(()=>Math.random()-.5);const grid=document.getElementById('g1OptionsGrid');grid.innerHTML='';options.forEach(opt=>{const btn=document.createElement('button');btn.className='option-btn';btn.innerText=opt;btn.onclick=()=>{speakText(opt);handleAnswer(opt===item.word,btn)};grid.appendChild(btn)})}
+let g2SelPic=null,g2SelWord=null,g2Matches=0;
+function renderGame2(){showScreen('game2Screen');g2SelPic=null;g2SelWord=null;g2Matches=0;const items=state.gameQueue.slice(0,Math.min(4,state.gameQueue.length));const shuffled=[...items].sort(()=>Math.random()-.5);const pc=document.getElementById('g2PicsCol'),wc=document.getElementById('g2WordsCol');pc.innerHTML='';wc.innerHTML='';items.forEach(item=>{const d=document.createElement('div');d.className='match-item';d.dataset.id=item.id;d.innerHTML=`<div class="text-thumb">${item.word}</div>`;d.onclick=()=>{playSound('click');document.querySelectorAll('#g2PicsCol .match-item').forEach(e=>e.classList.remove('selected'));d.classList.add('selected');g2SelPic=item.id;checkMatch()};pc.appendChild(d)});shuffled.forEach(item=>{const d=document.createElement('div');d.className='match-item';d.dataset.id=item.id;d.innerHTML=`<div class="text-thumb ml" style="font-size:.9rem">${item.meaning}</div>`;d.onclick=()=>{speakText(item.word);document.querySelectorAll('#g2WordsCol .match-item').forEach(e=>e.classList.remove('selected'));d.classList.add('selected');g2SelWord=item.id;checkMatch()};wc.appendChild(d)})}
+function checkMatch(){if(g2SelPic&&g2SelWord){if(g2SelPic===g2SelWord){playSound('correct');state.score+=10;g2Matches++;const p=document.querySelector('#g2PicsCol .match-item[data-id="'+g2SelPic+'"]'),w=document.querySelector('#g2WordsCol .match-item[data-id="'+g2SelWord+'"]');if(p)p.classList.add('matched');if(w)w.classList.add('matched');g2SelPic=null;g2SelWord=null;updateStatsUI();if(g2Matches>=4||g2Matches>=state.gameQueue.slice(0,4).length)setTimeout(()=>{state.stars+=1;updateStatsUI();showRewardModal()},900)}else{playSound('wrong');state.lives--;updateStatsUI();const p=document.querySelector('#g2PicsCol .selected'),w=document.querySelector('#g2WordsCol .selected');if(p)p.classList.add('wrong');if(w)w.classList.add('wrong');setTimeout(()=>{if(p)p.classList.remove('selected','wrong');if(w)w.classList.remove('selected','wrong');g2SelPic=null;g2SelWord=null},600)}}}
+function renderGame3(){showScreen('game3Screen');const item=state.gameQueue[state.currentGameIndex];document.getElementById('g3ImgBox').innerHTML=item.emoji;document.getElementById('g3WordDisplay').innerText=item.missingDisplay;const opts=['a','e','i','o','u','b','c','d','g','l','m','n','r','s','t','h','p','y'];const shuffled=[...new Set([item.missingLetter,...opts])].sort(()=>Math.random()-.5).slice(0,5);if(!shuffled.includes(item.missingLetter))shuffled[0]=item.missingLetter;const grid=document.getElementById('g3LettersGrid');grid.innerHTML='';shuffled.forEach(l=>{const btn=document.createElement('button');btn.className='letter-btn';btn.innerText=l;btn.onclick=()=>{speakText(l);handleAnswer(l===item.missingLetter,btn)};grid.appendChild(btn)})}
+let g4Letters=[];
+function renderGame4(){showScreen('game4Screen');const item=state.gameQueue[state.currentGameIndex];g4Letters=[];document.getElementById('g4ImgBox').innerHTML=item.emoji;const slotsDiv=document.getElementById('g4Slots');slotsDiv.innerHTML='';item.letters.forEach(()=>{const s=document.createElement('div');s.className='letter-slot';slotsDiv.appendChild(s)});const scrambled=[...item.letters].sort(()=>Math.random()-.5);const tilesDiv=document.getElementById('g4Tiles');tilesDiv.innerHTML='';scrambled.forEach(l=>{const t=document.createElement('div');t.className='tile-btn';t.innerText=l;t.onclick=()=>{if(t.style.visibility==='hidden')return;speakText(l);playSound('click');g4Letters.push(l);t.style.visibility='hidden';const slots=document.querySelectorAll('.letter-slot');slots[g4Letters.length-1].innerText=l;if(g4Letters.length===item.letters.length){const ok=g4Letters.join('')===item.letters.join('');handleAnswer(ok,null)}};tilesDiv.appendChild(t)})}
+function renderGame5(){showScreen('game5Screen');const vocab=getCurrentVocab();const item=state.gameQueue[state.currentGameIndex];const options=[item];while(options.length<4){const r=vocab[Math.floor(Math.random()*vocab.length)];if(!options.find(o=>o.id===r.id))options.push(r)}options.sort(()=>Math.random()-.5);const grid=document.getElementById('g5OptionsGrid');grid.innerHTML='';options.forEach(opt=>{const btn=document.createElement('button');btn.className='option-btn img-opt';btn.innerHTML=opt.emoji+'<br><span style="font-size:.85rem">'+opt.word+'</span>';btn.onclick=()=>{handleAnswer(opt.id===item.id,btn)};grid.appendChild(btn)});document.getElementById('g5ReplayBtn').onclick=()=>speakText(item.word);setTimeout(()=>speakText(item.word),400)}
+function renderGame6(){showScreen('game6Screen');const vocab=getCurrentVocab();const item=state.gameQueue[state.currentGameIndex];document.getElementById('g6MeaningBox').innerText=item.meaning;const options=[item.word];while(options.length<4){const r=vocab[Math.floor(Math.random()*vocab.length)].word;if(!options.includes(r))options.push(r)}options.sort(()=>Math.random()-.5);const grid=document.getElementById('g6OptionsGrid');grid.innerHTML='';options.forEach(opt=>{const btn=document.createElement('button');btn.className='option-btn';btn.innerText=opt;btn.onclick=()=>{speakText(opt);handleAnswer(opt===item.word,btn)};grid.appendChild(btn)})}
+let seqSelected=[];
+function renderGame7(){seqSelected=[];const list=document.getElementById('g7SeqList');list.innerHTML='';const events=SEQ_EVENTS[state.currentLesson]||SEQ_EVENTS.wings;const shuffled=[...events].sort(()=>Math.random()-.5);shuffled.forEach((e,i)=>{const d=document.createElement('div');d.className='seq-item';d.dataset.order=e.order;d.innerHTML=`<span class="seq-num">${i+1}</span><span>${e.text}</span>`;d.onclick=()=>{if(d.classList.contains('correct'))return;playSound('click');if(d.classList.contains('selected')){d.classList.remove('selected');seqSelected=seqSelected.filter(x=>x!==d)}else{d.classList.add('selected');seqSelected.push(d)}};list.appendChild(d)});document.getElementById('g7Result').innerText='Tap events in story order, then Check.'}
+function checkSequence(){const selectedOrders=seqSelected.map(s=>parseInt(s.dataset.order));const n=(SEQ_EVENTS[state.currentLesson]||SEQ_EVENTS.wings).length;const isCorrect=selectedOrders.length===n&&selectedOrders.every((o,i)=>o===i+1);const r=document.getElementById('g7Result');if(isCorrect){r.style.color='#1B5E20';r.innerText='Excellent! Correct sequence.';state.score+=20;state.stars+=1;updateStatsUI();playSound('correct');seqSelected.forEach(s=>s.classList.add('correct'));setTimeout(()=>showRewardModal(),1100)}else{r.style.color='#B71C1C';r.innerText='Not the story order yet. Read again and retry.';playSound('wrong');state.lives--;updateStatsUI()}}
+function renderGame8(){const quotes=CHAR_QUOTES[state.currentLesson]||CHAR_QUOTES.wings;const item=quotes[state.currentGameIndex%quotes.length];document.getElementById('g8QuoteBox').innerText=item.quote;const grid=document.getElementById('g8OptionsGrid');grid.innerHTML='';item.opts.sort(()=>Math.random()-.5).forEach(opt=>{const btn=document.createElement('button');btn.className='option-btn';btn.innerText=opt;btn.onclick=()=>{handleAnswer(opt===item.ans,btn);if(opt===item.ans)setTimeout(()=>{state.currentGameIndex++;if(state.currentGameIndex>=quotes.length){state.stars+=1;updateStatsUI();showRewardModal()}else renderGame8()},900)};grid.appendChild(btn)})}
+function renderGame9(){const items=SYN_ANT[state.currentLesson]||SYN_ANT.wings;const item=items[state.currentGameIndex%items.length];document.getElementById('g9PromptBox').innerText=item.prompt;const grid=document.getElementById('g9OptionsGrid');grid.innerHTML='';item.opts.sort(()=>Math.random()-.5).forEach(opt=>{const btn=document.createElement('button');btn.className='option-btn';btn.innerText=opt;btn.onclick=()=>{handleAnswer(opt===item.ans,btn);if(opt===item.ans)setTimeout(()=>{state.currentGameIndex++;if(state.currentGameIndex>=items.length){state.stars+=1;updateStatsUI();showRewardModal()}else renderGame9()},900)};grid.appendChild(btn)})}
+function renderGame10(){const items=SENT_COMP[state.currentLesson]||SENT_COMP.wings;const item=items[state.currentGameIndex%items.length];document.getElementById('g10SentBox').innerText=item.sent;const grid=document.getElementById('g10OptionsGrid');grid.innerHTML='';item.opts.sort(()=>Math.random()-.5).forEach(opt=>{const btn=document.createElement('button');btn.className='option-btn';btn.innerText=opt;btn.onclick=()=>{handleAnswer(opt===item.ans,btn);if(opt===item.ans)setTimeout(()=>{state.currentGameIndex++;if(state.currentGameIndex>=items.length){state.stars+=1;updateStatsUI();showRewardModal()}else renderGame10()},900)};grid.appendChild(btn)})}
+
+function renderUnitQP(){
+  const el=document.getElementById('unitQPPaper');
+  if(!el) return;
+  el.innerHTML=`
+<div class="qp-school">Standard X – English</div>
+<div class="qp-title">UNIT QUESTION PAPER</div>
+<div style="text-align:center;font-weight:bold;margin-bottom:6px">Unit 1 : TRIALS AND TRIUMPHS</div>
+<div class="qp-meta"><span>Time: 45 minutes</span><span>Max. Marks: 25</span></div>
+<div style="font-size:.9rem;margin-bottom:14px;font-style:italic">Answer all the activities. Write neatly. (No answers printed on this paper.)</div>
+
+<div class="qp-act">
+  <div class="qp-act-h">Activity 1 – A Very Old Man with Enormous Wings &nbsp;&nbsp; (5 marks)</div>
+  <p>Read the lines and answer the questions.</p>
+  <p style="font-style:italic;margin:8px 0 10px;padding-left:12px">
+  "The man was dressed like a ragpicker... His huge buzzard wings, dirty and half-plucked, were entangled in the mud."<br>
+  "His only supernatural virtue seemed to be patience."
+  </p>
+  <p>a) Why does the old man's appearance take away any sense of grandeur?</p>
+  <div class="qp-lines"></div><div class="qp-lines"></div>
+  <p>b) Give two instances of his 'patience' from the story.</p>
+  <div class="qp-lines"></div><div class="qp-lines"></div>
+  <p>c) Name the narrative style that mixes the everyday with the fantastic.</p>
+  <div class="qp-lines"></div>
+</div>
+
+<div class="qp-act">
+  <div class="qp-act-h">Activity 2 – In the Attic &nbsp;&nbsp; (5 marks)</div>
+  <p>Answer in two or three sentences.</p>
+  <p>a) How does the German officer help Szpilman?</p>
+  <div class="qp-lines"></div><div class="qp-lines"></div><div class="qp-lines"></div>
+  <p>b) Why does Szpilman give the officer his name?</p>
+  <div class="qp-lines"></div><div class="qp-lines"></div>
+  <p>c) Why was Szpilman almost shot after the liberation of Warsaw?</p>
+  <div class="qp-lines"></div><div class="qp-lines"></div>
+</div>
+
+<div class="qp-act">
+  <div class="qp-act-h">Activity 3 – Language (Unit) &nbsp;&nbsp; (5 marks)</div>
+  <p>A. Fill in the blanks. (3 marks)</p>
+  <p>1. You ______ (should / must) hang on, do you hear? (strong necessity)</p>
+  <div class="qp-lines"></div>
+  <p>2. Curious onlookers ______ (turned up / gave up) at Pelayo's house.</p>
+  <div class="qp-lines"></div>
+  <p>3. "Brutus is an honourable man" is an example of verbal ______.</p>
+  <div class="qp-lines"></div>
+  <p>B. Match. (2 marks)</p>
+  <p>1. impede &nbsp;&nbsp;&nbsp; a) generous</p>
+  <p>2. magnanimous &nbsp;&nbsp;&nbsp; b) hinder</p>
+  <div class="qp-lines"></div>
+</div>
+
+<div class="qp-act">
+  <div class="qp-act-h">Activity 4 – Friends, Romans, Countrymen… &nbsp;&nbsp; (5 marks)</div>
+  <p>a) What is the occasion of Antony's speech?</p>
+  <div class="qp-lines"></div><div class="qp-lines"></div>
+  <p>b) How does the repetition of "Brutus is an honourable man" work on the crowd?</p>
+  <div class="qp-lines"></div><div class="qp-lines"></div><div class="qp-lines"></div>
+  <p>c) Write any two rhetorical / poetic devices used in the speech, with an example each.</p>
+  <div class="qp-lines"></div><div class="qp-lines"></div>
+</div>
+
+<div class="qp-act">
+  <div class="qp-act-h">Activity 5 – Writing (Unit theme) &nbsp;&nbsp; (5 marks)</div>
+  <p>Choose <b>any one</b>:</p>
+  <p><b>A.</b> Write a letter to the editor protesting the exhibition of the old man in the chicken coop.</p>
+  <p style="margin:6px 0"><b>OR</b></p>
+  <p><b>B.</b> Prepare a short anti-war poster / placard message (Wall of Hope) using ideas from <i>In the Attic</i>.</p>
+  <p style="margin:6px 0"><b>OR</b></p>
+  <p><b>C.</b> Write a diary entry as Pelayo on the day the old man is found.</p>
+  <div class="qp-lines"></div><div class="qp-lines"></div><div class="qp-lines"></div>
+  <div class="qp-lines"></div><div class="qp-lines"></div><div class="qp-lines"></div>
+  <div class="qp-lines"></div><div class="qp-lines"></div>
+</div>
+<div class="qp-footer">***** ALL THE BEST *****</div>
+`;
+}
+function printUnitQP(){playSound('click');showScreen('unitQPScreen');setTimeout(function(){window.print();},300)}
+function downloadUnitQPasPDF(){playSound('click');const paper=document.getElementById('unitQPPaper');if(!paper){alert('Question paper not ready.');return}if(typeof html2pdf==='undefined'){alert('PDF library loading... Use Print → Save as PDF.');return}
+const opt={margin:[10,12,10,12],filename:'Unit1_Trials_and_Triumphs_Question_Paper.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}};
+html2pdf().set(opt).from(paper).save()}
+window.onload=function(){updateStatsUI();if('speechSynthesis'in window){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=pickVoice}};
+</script>
+</body>
+</html>
